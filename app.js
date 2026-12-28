@@ -1,0 +1,506 @@
+(() => {
+  "use strict";
+
+  const PREF_LAYOUT = [
+    { code: "n01_hokkaido", short: "北海道", name: "北海道", region: "hokkaido", regionLabel: "北海道", col: "12 / 14", row: "1 / 3" },
+    { code: "n02_aomori", short: "青森", name: "青森県", region: "tohoku", regionLabel: "東北", col: "12 / 14", row: "3" },
+    { code: "n05_akita", short: "秋田", name: "秋田県", region: "tohoku", regionLabel: "東北", col: "12", row: "4" },
+    { code: "n03_iwate", short: "岩手", name: "岩手県", region: "tohoku", regionLabel: "東北", col: "13", row: "4" },
+    { code: "n06_yamagata", short: "山形", name: "山形県", region: "tohoku", regionLabel: "東北", col: "12", row: "5" },
+    { code: "n04_miyagi", short: "宮城", name: "宮城県", region: "tohoku", regionLabel: "東北", col: "13", row: "5" },
+    { code: "n17_ishikawa", short: "石川", name: "石川県", region: "chubu", regionLabel: "北陸信越", col: "9", row: "6" },
+    { code: "n16_toyama", short: "富山", name: "富山県", region: "chubu", regionLabel: "北陸信越", col: "10", row: "6" },
+    { code: "n15_nigata", short: "新潟", name: "新潟県", region: "chubu", regionLabel: "北陸信越", col: "11", row: "6" },
+    { code: "n07_fukushima", short: "福島", name: "福島県", region: "tohoku", regionLabel: "東北", col: "12 / 14", row: "6" },
+
+    { code: "n18_fukui", short: "福井", name: "福井県", region: "chubu", regionLabel: "北陸信越", col: "9", row: "7" },
+    { code: "n20_nagano", short: "長野", name: "長野県", region: "chubu", regionLabel: "北陸信越", col: "10", row: "7" },
+    { code: "n10_gunma", short: "群馬", name: "群馬県", region: "kanto", regionLabel: "北関東", col: "11", row: "7" },
+    { code: "n09_totigi", short: "栃木", name: "栃木県", region: "kanto", regionLabel: "北関東", col: "12", row: "7" },
+    { code: "n08_ibaraki", short: "茨城", name: "茨城県", region: "kanto", regionLabel: "北関東", col: "13", row: "7" },
+
+    { code: "n32_shimane", short: "島根", name: "島根県", region: "chugoku", regionLabel: "中国", col: "4", row: "8" },
+    { code: "n31_tottori", short: "鳥取", name: "鳥取県", region: "chugoku", regionLabel: "中国", col: "5", row: "8" },
+    { code: "n28_hyogo", short: "兵庫", name: "兵庫県", region: "kinki", regionLabel: "近畿", col: "6", row: "8" },
+    { code: "n26_kyoto", short: "京都", name: "京都府", region: "kinki", regionLabel: "近畿", col: "7", row: "8" },
+    { code: "n25_shiga", short: "滋賀", name: "滋賀県", region: "kinki", regionLabel: "近畿", col: "8", row: "8" },
+    { code: "n21_gifu", short: "岐阜", name: "岐阜県", region: "chubu", regionLabel: "東海", col: "10", row: "8" },
+    { code: "n19_yamanashi", short: "山梨", name: "山梨県", region: "chubu", regionLabel: "南関東・甲信", col: "11", row: "8" },
+    { code: "n11_saitama", short: "埼玉", name: "埼玉県", region: "kanto", regionLabel: "北関東", col: "12", row: "8" },
+    { code: "n12_chiba", short: "千葉", name: "千葉県", region: "kanto", regionLabel: "南関東", col: "13", row: "8" },
+
+    { code: "n41_saga", short: "佐賀", name: "佐賀県", region: "kyushu", regionLabel: "九州", col: "1", row: "9" },
+    { code: "n40_fukuoka", short: "福岡", name: "福岡県", region: "kyushu", regionLabel: "九州", col: "2", row: "9" },
+    { code: "n35_yamaguchi", short: "山口", name: "山口県", region: "chugoku", regionLabel: "中国", col: "3", row: "9" },
+    { code: "n34_hiroshima", short: "広島", name: "広島県", region: "chugoku", regionLabel: "中国", col: "4", row: "9" },
+    { code: "n33_okayama", short: "岡山", name: "岡山県", region: "chugoku", regionLabel: "中国", col: "5", row: "9" },
+    { code: "n27_osaka", short: "大阪", name: "大阪府", region: "kinki", regionLabel: "近畿", col: "7", row: "9" },
+    { code: "n24_mie", short: "三重", name: "三重県", region: "kinki", regionLabel: "東海・近畿", col: "8", row: "9" },
+    { code: "n23_aichi", short: "愛知", name: "愛知県", region: "chubu", regionLabel: "東海", col: "9", row: "9" },
+    { code: "n22_shizuoka", short: "静岡", name: "静岡県", region: "chubu", regionLabel: "東海", col: "10", row: "9" },
+    { code: "n14_kanagawa", short: "神奈川", name: "神奈川県", region: "kanto", regionLabel: "南関東", col: "11", row: "9" },
+    { code: "n13_tokyo", short: "東京", name: "東京都", region: "kanto", regionLabel: "東京", col: "12", row: "9" },
+
+    { code: "n42_nagasaki", short: "長崎", name: "長崎県", region: "kyushu", regionLabel: "九州", col: "1", row: "10" },
+    { code: "n43_kumamoto", short: "熊本", name: "熊本県", region: "kyushu", regionLabel: "九州", col: "2", row: "10" },
+    { code: "n44_oita", short: "大分", name: "大分県", region: "kyushu", regionLabel: "九州", col: "3", row: "10" },
+    { code: "n38_ehime", short: "愛媛", name: "愛媛県", region: "shikoku", regionLabel: "四国", col: "5", row: "10" },
+    { code: "n37_kagawa", short: "香川", name: "香川県", region: "shikoku", regionLabel: "四国", col: "6", row: "10" },
+    { code: "n30_wakayama", short: "和歌山", name: "和歌山県", region: "kinki", regionLabel: "近畿", col: "7", row: "10" },
+    { code: "n29_nara", short: "奈良", name: "奈良県", region: "kinki", regionLabel: "近畿", col: "8", row: "10" },
+
+    { code: "n47_okinawa", short: "沖縄", name: "沖縄県", region: "kyushu", regionLabel: "九州・沖縄", col: "1", row: "11" },
+    { code: "n46_kagoshima", short: "鹿児島", name: "鹿児島県", region: "kyushu", regionLabel: "九州", col: "2", row: "11" },
+    { code: "n45_miyazaki", short: "宮崎", name: "宮崎県", region: "kyushu", regionLabel: "九州", col: "3", row: "11" },
+    { code: "n39_kochi", short: "高知", name: "高知県", region: "shikoku", regionLabel: "四国", col: "5", row: "11" },
+    { code: "n36_tokushima", short: "徳島", name: "徳島県", region: "shikoku", regionLabel: "四国", col: "6", row: "11" },
+  ];
+
+  const PREF_BY_CODE = Object.fromEntries(PREF_LAYOUT.map((p) => [p.code, p]));
+  const PREF_ASSEMBLY_CODES = new Set(["kubun_0", "kubun_1", "kubun_8", "kubun_9"]);
+  const MUNI_ASSEMBLY_CODES = new Set(["kubun_2", "kubun_3", "kubun_4", "kubun_5"]);
+
+  const SNS_LABELS = {
+    x: "X (旧Twitter)",
+    instagram: "Instagram",
+    facebook: "Facebook",
+    youtube: "YouTube",
+    line: "LINE",
+    hp: "公式HP",
+  };
+
+  let rawData = null;
+  let state = {
+    group: "all",
+    kubun: "all",
+    date: "all",
+    query: "",
+    modalList: [],
+    modalIndex: 0,
+    modalPrefCode: null,
+  };
+
+  const els = {
+    updatedAtText: document.getElementById("updatedAtText"),
+    totalCountDisplay: document.getElementById("totalCountDisplay"),
+    targetGoalDisplay: document.getElementById("targetGoalDisplay"),
+    filteredCountDisplay: document.getElementById("filteredCountDisplay"),
+    coveredPrefDisplay: document.getElementById("coveredPrefDisplay"),
+    progressBar: document.getElementById("progressBar"),
+    filterTabs: Array.from(document.querySelectorAll(".filter-tab")),
+    kubunSelect: document.getElementById("kubunSelect"),
+    dateSelect: document.getElementById("dateSelect"),
+    searchInput: document.getElementById("searchInput"),
+    resetFilterBtn: document.getElementById("resetFilterBtn"),
+    japanTileMap: document.getElementById("japanTileMap"),
+    zeroPrefTitle: document.getElementById("zeroPrefTitle"),
+    zeroPrefPills: document.getElementById("zeroPrefPills"),
+    listCountBadge: document.getElementById("listCountBadge"),
+    candidateGrid: document.getElementById("candidateGrid"),
+    emptyState: document.getElementById("emptyState"),
+    modalBackdrop: document.getElementById("modalBackdrop"),
+    modalCloseBtn: document.getElementById("modalCloseBtn"),
+    modalPrefView: document.getElementById("modalPrefView"),
+    modalPrefRegion: document.getElementById("modalPrefRegion"),
+    modalTitle: document.getElementById("modalTitle"),
+    modalPrefSubtitle: document.getElementById("modalPrefSubtitle"),
+    modalPrefCandidates: document.getElementById("modalPrefCandidates"),
+    modalPrefEmpty: document.getElementById("modalPrefEmpty"),
+    modalProfileView: document.getElementById("modalProfileView"),
+    backToPrefBtn: document.getElementById("backToPrefBtn"),
+    prevCandBtn: document.getElementById("prevCandBtn"),
+    nextCandBtn: document.getElementById("nextCandBtn"),
+    profileIndexText: document.getElementById("profileIndexText"),
+    profilePhoto: document.getElementById("profilePhoto"),
+    profilePrefBadge: document.getElementById("profilePrefBadge"),
+    profileKubunBadge: document.getElementById("profileKubunBadge"),
+    profileDateBadge: document.getElementById("profileDateBadge"),
+    profileConstituency: document.getElementById("profileConstituency"),
+    profileName: document.getElementById("profileName"),
+    profileKana: document.getElementById("profileKana"),
+    profileFacts: document.getElementById("profileFacts"),
+    profileSnsWrap: document.getElementById("profileSnsWrap"),
+    profileSnsLinks: document.getElementById("profileSnsLinks"),
+    profileText: document.getElementById("profileText"),
+  };
+
+  async function loadData() {
+    if (window.location.protocol !== "file:") {
+      try {
+        const res = await fetch("data/candidates.json", { cache: "no-store" });
+        if (res.ok) {
+          return await res.json();
+        }
+      } catch (_) {
+        // file:// またはオフライン時は candidates.js へフォールバック
+      }
+    }
+    if (window.CANDIDATES_DATA) {
+      return window.CANDIDATES_DATA;
+    }
+    throw new Error("候補者データを読み込めませんでした。");
+  }
+
+  function formatUpdatedAt(isoStr) {
+    if (!isoStr) return "更新日時不明";
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return isoStr;
+    return `最終更新: ${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+
+  function populateSelectors() {
+    const kubuns = rawData.kubunOptions || [];
+    kubuns.forEach((k) => {
+      const opt = document.createElement("option");
+      opt.value = k.code;
+      opt.textContent = `${k.label} (${k.count}名)`;
+      els.kubunSelect.appendChild(opt);
+    });
+
+    const dateMap = new Map();
+    rawData.candidates.forEach((c) => {
+      if (c.dateCode && !dateMap.has(c.dateCode)) {
+        const label = c.toukaihyoDate || c.electionDateHeader || "投開票日未定";
+        dateMap.set(c.dateCode, label);
+      }
+    });
+    Array.from(dateMap.entries()).forEach(([code, label]) => {
+      const opt = document.createElement("option");
+      opt.value = code;
+      opt.textContent = label;
+      els.dateSelect.appendChild(opt);
+    });
+  }
+
+  function getFilteredCandidates() {
+    const q = state.query.trim().toLowerCase();
+    return rawData.candidates.filter((c) => {
+      if (state.group === "pref_assembly" && !PREF_ASSEMBLY_CODES.has(c.kubunCode)) return false;
+      if (state.group === "muni_assembly" && !MUNI_ASSEMBLY_CODES.has(c.kubunCode)) return false;
+      if (state.kubun !== "all" && c.kubunCode !== state.kubun) return false;
+      if (state.date !== "all" && c.dateCode !== state.date) return false;
+      if (q) {
+        const hay = `${c.name} ${c.kana} ${c.constituency} ${c.prefName} ${c.electionType}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
+  function createCandidateCard(cand, onClick) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cand-card";
+
+    const img = document.createElement("img");
+    img.className = "cand-card-photo";
+    img.src = cand.photoThumbUrl || cand.photoUrl || "";
+    img.alt = cand.name;
+    img.loading = "lazy";
+
+    const info = document.createElement("div");
+    info.className = "cand-card-info";
+
+    const badges = document.createElement("div");
+    badges.className = "cand-card-badges";
+
+    const prefBadge = document.createElement("span");
+    prefBadge.className = "mini-badge";
+    prefBadge.textContent = cand.prefShort || cand.prefName;
+
+    const kubunBadge = document.createElement("span");
+    kubunBadge.className = "mini-badge kubun";
+    kubunBadge.textContent = cand.electionType || cand.kubunName;
+
+    badges.append(prefBadge, kubunBadge);
+
+    const area = document.createElement("div");
+    area.className = "cand-card-area";
+    area.textContent = cand.constituency;
+
+    const name = document.createElement("div");
+    name.className = "cand-card-name";
+    name.textContent = cand.name;
+
+    info.append(badges, area, name);
+    btn.append(img, info);
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  function render() {
+    const filtered = getFilteredCandidates();
+    const byPref = new Map();
+    PREF_LAYOUT.forEach((p) => byPref.set(p.code, []));
+    filtered.forEach((c) => {
+      if (byPref.has(c.prefCode)) {
+        byPref.get(c.prefCode).push(c);
+      }
+    });
+
+    // 進捗バー
+    const total = rawData.totalCount || rawData.candidates.length;
+    const goal = rawData.targetGoal || 600;
+    els.totalCountDisplay.textContent = total;
+    els.targetGoalDisplay.textContent = goal;
+    els.filteredCountDisplay.textContent = filtered.length;
+    const coveredCount = Array.from(byPref.values()).filter((arr) => arr.length > 0).length;
+    els.coveredPrefDisplay.textContent = coveredCount;
+    els.progressBar.style.width = `${Math.min(100, (total / goal) * 100).toFixed(1)}%`;
+
+    // 47都道府県タイルマップ
+    els.japanTileMap.innerHTML = "";
+    const zeroPrefs = [];
+    PREF_LAYOUT.forEach((pref) => {
+      const list = byPref.get(pref.code) || [];
+      if (list.length === 0) zeroPrefs.push(pref);
+
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = `pref-tile region-${pref.region}${list.length > 0 ? " has-candidates" : ""}`;
+      tile.style.gridColumn = pref.col;
+      tile.style.gridRow = pref.row;
+      tile.setAttribute("aria-label", `${pref.name}（${list.length}名）`);
+
+      const nameEl = document.createElement("span");
+      nameEl.className = "pref-name";
+      nameEl.textContent = pref.short;
+
+      const countEl = document.createElement("span");
+      countEl.className = "pref-count";
+      countEl.textContent = `${list.length}名`;
+
+      tile.append(nameEl, countEl);
+      tile.addEventListener("click", () => openPrefModal(pref.code, list));
+      els.japanTileMap.appendChild(tile);
+    });
+
+    // 0名の都道府県ピル（募集バナー内）
+    els.zeroPrefPills.innerHTML = "";
+    if (zeroPrefs.length === 0) {
+      els.zeroPrefTitle.textContent = "全47都道府県に候補予定者がいます！";
+    } else {
+      els.zeroPrefTitle.textContent = `現在、該当候補予定者が0名の都道府県（${zeroPrefs.length}県）`;
+      zeroPrefs.forEach((pref) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "zero-pill";
+        pill.textContent = pref.short;
+        pill.addEventListener("click", () => openPrefModal(pref.code, []));
+        els.zeroPrefPills.appendChild(pill);
+      });
+    }
+
+    // 下部一覧
+    els.listCountBadge.textContent = `${filtered.length}名`;
+    els.candidateGrid.innerHTML = "";
+    els.emptyState.hidden = filtered.length > 0;
+    filtered.forEach((cand, idx) => {
+      const card = createCandidateCard(cand, () => {
+        state.modalPrefCode = null;
+        state.modalList = filtered;
+        state.modalIndex = idx;
+        openProfileModal();
+      });
+      els.candidateGrid.appendChild(card);
+    });
+  }
+
+  function openPrefModal(prefCode, list) {
+    const pref = PREF_BY_CODE[prefCode];
+    state.modalPrefCode = prefCode;
+    state.modalList = list;
+
+    if (list.length === 1) {
+      state.modalIndex = 0;
+      openProfileModal();
+      return;
+    }
+
+    els.modalPrefRegion.textContent = pref ? pref.regionLabel : "";
+    els.modalTitle.textContent = pref ? `${pref.name}の公認候補予定者` : "候補予定者一覧";
+    els.modalPrefSubtitle.textContent = `${list.length}名の公認候補予定者が表示されています（クリックで大きなプロフィールを表示）`;
+
+    els.modalPrefCandidates.innerHTML = "";
+    if (list.length === 0) {
+      els.modalPrefEmpty.hidden = false;
+    } else {
+      els.modalPrefEmpty.hidden = true;
+      list.forEach((cand, idx) => {
+        const card = createCandidateCard(cand, () => {
+          state.modalIndex = idx;
+          openProfileModal();
+        });
+        els.modalPrefCandidates.appendChild(card);
+      });
+    }
+
+    els.modalPrefView.hidden = false;
+    els.modalProfileView.hidden = true;
+    showModal();
+  }
+
+  function openProfileModal() {
+    const cand = state.modalList[state.modalIndex];
+    if (!cand) return;
+
+    els.backToPrefBtn.hidden = !state.modalPrefCode || state.modalList.length <= 1;
+    els.profileIndexText.textContent = `${state.modalIndex + 1} / ${state.modalList.length}`;
+    els.prevCandBtn.disabled = state.modalIndex <= 0;
+    els.nextCandBtn.disabled = state.modalIndex >= state.modalList.length - 1;
+
+    els.profilePhoto.src = cand.photoUrl || cand.photoThumbUrl || "";
+    els.profilePhoto.alt = cand.name;
+    els.profilePhoto.onerror = () => {
+      if (cand.photoThumbUrl && els.profilePhoto.src !== cand.photoThumbUrl) {
+        els.profilePhoto.src = cand.photoThumbUrl;
+      }
+    };
+
+    els.profilePrefBadge.textContent = cand.prefName;
+    els.profileKubunBadge.textContent = cand.electionType || cand.kubunName;
+    els.profileDateBadge.textContent = cand.electionDateHeader || "投開票日未定";
+    els.profileConstituency.textContent = cand.constituency;
+    els.profileName.textContent = cand.name;
+    els.profileKana.textContent = cand.kana;
+
+    const facts = [
+      ["告示日", cand.kokujiDate],
+      ["投開票日", cand.toukaihyoDate],
+      ["年齢", cand.age],
+      ["出身地", cand.birthplace],
+      ["略歴", cand.bio],
+    ].filter(([, val]) => Boolean(val));
+
+    els.profileFacts.innerHTML = "";
+    facts.forEach(([label, val]) => {
+      const dt = document.createElement("dt");
+      dt.textContent = label;
+      const dd = document.createElement("dd");
+      dd.textContent = val;
+      els.profileFacts.append(dt, dd);
+    });
+
+    els.profileSnsLinks.innerHTML = "";
+    if (cand.sns && cand.sns.length > 0) {
+      els.profileSnsWrap.hidden = false;
+      cand.sns.forEach((s) => {
+        const a = document.createElement("a");
+        a.className = `sns-btn ${s.type}`;
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = SNS_LABELS[s.type] || "リンク";
+        els.profileSnsLinks.appendChild(a);
+      });
+    } else {
+      els.profileSnsWrap.hidden = true;
+    }
+
+    els.profileText.textContent = cand.profile || "プロフィール情報は準備中です。";
+
+    els.modalPrefView.hidden = true;
+    els.modalProfileView.hidden = false;
+    showModal();
+  }
+
+  function showModal() {
+    els.modalBackdrop.hidden = false;
+    els.modalBackdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    els.modalBackdrop.hidden = true;
+    els.modalBackdrop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  function bindEvents() {
+    els.filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        els.filterTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        state.group = tab.dataset.group;
+        state.kubun = "all";
+        els.kubunSelect.value = "all";
+        render();
+      });
+    });
+
+    els.kubunSelect.addEventListener("change", (e) => {
+      state.kubun = e.target.value;
+      if (state.kubun !== "all") {
+        state.group = "all";
+        els.filterTabs.forEach((t) => t.classList.toggle("active", t.dataset.group === "all"));
+      }
+      render();
+    });
+
+    els.dateSelect.addEventListener("change", (e) => {
+      state.date = e.target.value;
+      render();
+    });
+
+    els.searchInput.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      render();
+    });
+
+    els.resetFilterBtn.addEventListener("click", () => {
+      state.group = "all";
+      state.kubun = "all";
+      state.date = "all";
+      state.query = "";
+      els.filterTabs.forEach((t) => t.classList.toggle("active", t.dataset.group === "all"));
+      els.kubunSelect.value = "all";
+      els.dateSelect.value = "all";
+      els.searchInput.value = "";
+      render();
+    });
+
+    els.modalCloseBtn.addEventListener("click", closeModal);
+    els.modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === els.modalBackdrop) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !els.modalBackdrop.hidden) closeModal();
+    });
+
+    els.backToPrefBtn.addEventListener("click", () => {
+      if (state.modalPrefCode) {
+        openPrefModal(state.modalPrefCode, state.modalList);
+      }
+    });
+
+    els.prevCandBtn.addEventListener("click", () => {
+      if (state.modalIndex > 0) {
+        state.modalIndex -= 1;
+        openProfileModal();
+      }
+    });
+
+    els.nextCandBtn.addEventListener("click", () => {
+      if (state.modalIndex < state.modalList.length - 1) {
+        state.modalIndex += 1;
+        openProfileModal();
+      }
+    });
+  }
+
+  async function init() {
+    try {
+      rawData = await loadData();
+      els.updatedAtText.textContent = formatUpdatedAt(rawData.updatedAt);
+      populateSelectors();
+      bindEvents();
+      render();
+    } catch (err) {
+      els.updatedAtText.textContent = "読込エラー";
+      els.emptyState.hidden = false;
+      els.emptyState.textContent = err.message;
+    }
+  }
+
+  init();
+})();

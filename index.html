@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PJ600 全国公認候補予定者マップ | 参政党 統一地方選</title>
+  <meta name="description" content="全国600名の公認候補予定者擁立を目指すプロジェクト600の全国47都道府県インタラクティブマップ。選挙区分で絞り込み、各地域の候補予定者プロフィールを閲覧できます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">PROJECT 600</span>
+        <h1>全国 公認候補予定者マップ</h1>
+      </div>
+      <div class="header-meta">
+        <span id="updatedAtText" class="updated-badge">データ読込中...</span>
+        <a href="https://sanseito.jp/2020/candidate/" target="_blank" rel="noopener noreferrer" class="source-link">公式一覧ページ ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 進捗ゲージセクション -->
+    <section class="progress-card" aria-label="擁立状況">
+      <div class="progress-top">
+        <div>
+          <span class="progress-kicker">2027年統一地方選挙 擁立状況</span>
+          <div class="progress-numbers">
+            <strong id="totalCountDisplay">0</strong>
+            <span class="unit">名 公認予定</span>
+            <span class="goal-text">／ 目標 <strong id="targetGoalDisplay">600</strong>名</span>
+          </div>
+        </div>
+        <div class="filtered-summary" id="filteredSummary">
+          表示中：<strong id="filteredCountDisplay">0</strong>名（<span id="coveredPrefDisplay">0</span>/47都道府県）
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        <div class="goal-marker" title="目標 600名">
+          <span>擁立目標 600</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 選挙区分絞り込みバー -->
+    <section class="filter-section" aria-label="絞り込み検索">
+      <div class="filter-tabs" role="tablist" aria-label="選挙区分グループ">
+        <button type="button" class="filter-tab active" data-group="all">すべて</button>
+        <button type="button" class="filter-tab" data-group="pref_assembly">都道府県議（道・都・府・県）</button>
+        <button type="button" class="filter-tab" data-group="muni_assembly">市区町村議（区・市・町・村）</button>
+      </div>
+
+      <div class="filter-controls">
+        <label class="control-item">
+          <span class="control-label">詳細選挙区分</span>
+          <select id="kubunSelect">
+            <option value="all">すべての選挙区分</option>
+          </select>
+        </label>
+
+        <label class="control-item">
+          <span class="control-label">投開票日</span>
+          <select id="dateSelect">
+            <option value="all">すべての投開票日</option>
+          </select>
+        </label>
+
+        <label class="control-item search-item">
+          <span class="control-label">キーワード検索</span>
+          <input id="searchInput" type="search" placeholder="氏名・選挙区・都道府県で検索...">
+        </label>
+
+        <button type="button" id="resetFilterBtn" class="reset-btn">リセット</button>
+      </div>
+    </section>
+
+    <!-- 地図＆募集バナー 2カラム -->
+    <section class="map-and-banner">
+      <div class="map-panel">
+        <div class="panel-head">
+          <h2>都道府県をクリックして候補者を見る</h2>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-box active"></span>候補予定者あり</span>
+            <span class="legend-item"><span class="legend-box empty"></span>0名（募集中）</span>
+          </div>
+        </div>
+
+        <div id="japanTileMap" class="japan-tile-map" role="region" aria-label="全国47都道府県タイルマップ">
+          <!-- JSで47都道府県タイルを描画 -->
+        </div>
+      </div>
+
+      <aside class="recruit-panel" aria-label="立候補者募集">
+        <div class="recruit-card">
+          <div class="recruit-header">まだまだ募集中！</div>
+          <div class="recruit-body">
+            <div class="recruit-subbox">
+              <p class="recruit-sub-title" id="zeroPrefTitle">現在、該当候補予定者が0名の都道府県</p>
+              <div id="zeroPrefPills" class="zero-pref-pills">
+                <!-- JSで0名の都道府県ピルを描画 -->
+              </div>
+              <p class="recruit-note">
+                地域の声を行政・議会へ届ける仲間を全国で募集しています。<br>
+                政治経験は問いません。まずはお気軽にご相談ください。
+              </p>
+            </div>
+            <a href="https://sanseito.jp/2020/recruitment/" target="_blank" rel="noopener noreferrer" class="recruit-cta">
+              立候補の応募・相談はこちら ＞
+            </a>
+            <a href="https://sanseito.jp/2020/candidate/" target="_blank" rel="noopener noreferrer" class="recruit-sub-cta">
+              公式の公認候補予定者一覧を見る ↗
+            </a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 一覧セクション -->
+    <section class="list-section" aria-label="該当候補予定者一覧">
+      <div class="list-head">
+        <h2>該当する公認候補予定者一覧 <span id="listCountBadge" class="count-pill">0名</span></h2>
+        <p class="list-hint">カードをクリックすると大きなプロフィール画面が開きます</p>
+      </div>
+      <div id="candidateGrid" class="candidate-grid">
+        <!-- JSで候補者カードを描画 -->
+      </div>
+      <div id="emptyState" class="empty-state" hidden>
+        条件に一致する候補予定者が見つかりませんでした。絞り込み条件を変更してください。
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>データ出典：<a href="https://sanseito.jp/2020/candidate/" target="_blank" rel="noopener noreferrer">参政党 公式 公認候補予定者一覧</a></p>
+    </div>
+  </footer>
+
+  <!-- モーダル（都道府県一覧 ＆ 大きなプロフィール詳細） -->
+  <div id="modalBackdrop" class="modal-backdrop" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" id="modalCloseBtn" class="modal-close" aria-label="閉じる">✕</button>
+
+      <!-- ビュー1: 都道府県内の候補者一覧 -->
+      <div id="modalPrefView" class="modal-view" hidden>
+        <div class="modal-pref-header">
+          <span id="modalPrefRegion" class="region-tag"></span>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalPrefSubtitle" class="modal-subtitle"></p>
+        </div>
+        <div id="modalPrefCandidates" class="modal-pref-list"></div>
+        <div id="modalPrefEmpty" class="modal-pref-empty" hidden>
+          <p>現在、この都道府県（および選択中の絞り込み条件）に該当する公認候補予定者は登録されていません。</p>
+          <a href="https://sanseito.jp/2020/recruitment/" target="_blank" rel="noopener noreferrer" class="recruit-cta">
+            この地域での立候補・応募相談はこちら ＞
+          </a>
+        </div>
+      </div>
+
+      <!-- ビュー2: 候補者の大きなプロフィール詳細 -->
+      <div id="modalProfileView" class="modal-view" hidden>
+        <div class="profile-topbar">
+          <button type="button" id="backToPrefBtn" class="back-btn">← 一覧へ戻る</button>
+          <div class="profile-nav">
+            <button type="button" id="prevCandBtn" class="nav-btn">‹ 前へ</button>
+            <span id="profileIndexText" class="profile-index"></span>
+            <button type="button" id="nextCandBtn" class="nav-btn">次へ ›</button>
+          </div>
+        </div>
+
+        <div class="profile-hero">
+          <div class="profile-photo-wrap">
+            <img id="profilePhoto" src="" alt="">
+          </div>
+          <div class="profile-main-info">
+            <div class="profile-badges">
+              <span id="profilePrefBadge" class="badge-pref"></span>
+              <span id="profileKubunBadge" class="badge-kubun"></span>
+              <span id="profileDateBadge" class="badge-date"></span>
+            </div>
+            <p id="profileConstituency" class="profile-constituency"></p>
+            <h2 id="profileName" class="profile-name"></h2>
+            <p id="profileKana" class="profile-kana"></p>
+
+            <dl class="profile-facts" id="profileFacts"></dl>
+
+            <div class="profile-sns-wrap" id="profileSnsWrap" hidden>
+              <span class="sns-label">WEB・SNS</span>
+              <div id="profileSnsLinks" class="sns-links"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="profile-body-section">
+          <h3>プロフィール・略歴</h3>
+          <p id="profileText" class="profile-text"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/candidates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
