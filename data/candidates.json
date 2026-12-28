@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T15:26:17+09:00",
+  "updatedAt": "2026-12-28T16:19:41+09:00",
   "sourceUrl": "https://sanseito.jp/2020/candidate/",
   "targetGoal": 600,
-  "totalCount": 490,
+  "totalCount": 489,
   "kubunOptions": [
     {
       "code": "kubun_0",
@@ -12,7 +12,7 @@
     {
       "code": "kubun_1",
       "label": "県議会議員選挙",
-      "count": 76
+      "count": 75
     },
     {
       "code": "kubun_2",
@@ -838,49 +838,6 @@
         {
           "type": "hp",
           "url": "https://note.com/suteki2/n/n00405dc457af?sub_rt=share_b"
-        }
-      ]
-    },
-    {
-      "id": "member15747",
-      "prefCode": "n31_totori",
-      "prefNumber": 0,
-      "prefName": "",
-      "prefShort": "",
-      "blockCode": "b09_chugoku",
-      "blockName": "中国",
-      "kubunCode": "kubun_1",
-      "kubunName": "県議会議員選挙",
-      "dateCode": "date_1807401600",
-      "electionDateHeader": "令和9年4月11日(日)投開票",
-      "constituency": "鳥取県（鳥取市）",
-      "electionType": "県議会議員選挙",
-      "name": "豊 てつや",
-      "kana": "ゆたか てつや",
-      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/04/豊てつや.webp",
-      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/04/豊てつや-150x150.webp",
-      "profile": "昭和53年3月19日生まれ",
-      "kokujiDate": "令和9年4月2日",
-      "toukaihyoDate": "令和9年4月11日",
-      "age": "48歳",
-      "birthplace": "東京都小金井市",
-      "bio": "岡山大学理学部物理学科 卒業／会社経営",
-      "sns": [
-        {
-          "type": "x",
-          "url": "https://x.com/tetsuya_yutaka"
-        },
-        {
-          "type": "facebook",
-          "url": "https://www.facebook.com/yutaka.tetsuya"
-        },
-        {
-          "type": "instagram",
-          "url": "https://www.instagram.com/philos"
-        },
-        {
-          "type": "hp",
-          "url": "https://yutaka-philos.wixsite.com/philos"
         }
       ]
     },
@@ -6077,9 +6034,9 @@
     {
       "id": "member18312",
       "prefCode": "n31_totori",
-      "prefNumber": 0,
-      "prefName": "",
-      "prefShort": "",
+      "prefNumber": 31,
+      "prefName": "鳥取県",
+      "prefShort": "鳥取",
       "blockCode": "b09_chugoku",
       "blockName": "中国",
       "kubunCode": "kubun_1",

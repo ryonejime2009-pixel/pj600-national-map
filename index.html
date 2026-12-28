@@ -147,8 +147,21 @@
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button type="button" id="modalCloseBtn" class="modal-close" aria-label="閉じる">✕</button>
 
-      <!-- ビュー1: 都道府県内の候補者一覧 -->
+      <!-- ビュー1: 県単位の地域別マップ（第2段階） -->
+      <div id="modalPrefMapView" class="modal-view" hidden>
+        <div class="modal-pref-header">
+          <span id="modalPrefBlockTag" class="region-tag"></span>
+          <h2 id="modalPrefMapTitle" class="modal-title"></h2>
+          <p id="modalPrefMapSubtitle" class="modal-subtitle"></p>
+        </div>
+        <div id="prefRegionMapGrid" class="pref-region-map-grid"></div>
+      </div>
+
+      <!-- ビュー2: 選択地域・選挙区の候補者一覧 -->
       <div id="modalPrefView" class="modal-view" hidden>
+        <div class="profile-topbar">
+          <button type="button" id="backToPrefMapBtn" class="back-btn">← 県別マップへ戻る</button>
+        </div>
         <div class="modal-pref-header">
           <span id="modalPrefRegion" class="region-tag"></span>
           <h2 id="modalTitle" class="modal-title"></h2>
@@ -156,14 +169,14 @@
         </div>
         <div id="modalPrefCandidates" class="modal-pref-list"></div>
         <div id="modalPrefEmpty" class="modal-pref-empty" hidden>
-          <p>現在、この都道府県（および選択中の絞り込み条件）に該当する公認候補予定者は登録されていません。</p>
+          <p>現在、この地域（および選択中の絞り込み条件）に該当する公認候補予定者は登録されていません。</p>
           <a href="https://sanseito.jp/2020/recruitment/" target="_blank" rel="noopener noreferrer" class="recruit-cta">
             この地域での立候補・応募相談はこちら ＞
           </a>
         </div>
       </div>
 
-      <!-- ビュー2: 候補者の大きなプロフィール詳細 -->
+      <!-- ビュー3: 候補者の大きなプロフィール詳細（第3段階） -->
       <div id="modalProfileView" class="modal-view" hidden>
         <div class="profile-topbar">
           <button type="button" id="backToPrefBtn" class="back-btn">← 一覧へ戻る</button>
@@ -206,6 +219,7 @@
   </div>
 
   <script src="data/candidates.js"></script>
+  <script src="pref_regions.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

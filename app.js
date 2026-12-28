@@ -20,7 +20,7 @@
     { code: "n08_ibaraki", short: "茨城", name: "茨城県", region: "kanto", regionLabel: "北関東", col: "13", row: "7" },
 
     { code: "n32_shimane", short: "島根", name: "島根県", region: "chugoku", regionLabel: "中国", col: "4", row: "8" },
-    { code: "n31_tottori", short: "鳥取", name: "鳥取県", region: "chugoku", regionLabel: "中国", col: "5", row: "8" },
+    { code: "n31_totori", short: "鳥取", name: "鳥取県", region: "chugoku", regionLabel: "中国", col: "5", row: "8" },
     { code: "n28_hyogo", short: "兵庫", name: "兵庫県", region: "kinki", regionLabel: "近畿", col: "6", row: "8" },
     { code: "n26_kyoto", short: "京都", name: "京都府", region: "kinki", regionLabel: "近畿", col: "7", row: "8" },
     { code: "n25_shiga", short: "滋賀", name: "滋賀県", region: "kinki", regionLabel: "近畿", col: "8", row: "8" },
@@ -78,6 +78,9 @@
     modalList: [],
     modalIndex: 0,
     modalPrefCode: null,
+    modalPrefFiltered: [],
+    modalRegionName: null,
+    cameFromRegionList: false,
   };
 
   const els = {
@@ -100,7 +103,13 @@
     emptyState: document.getElementById("emptyState"),
     modalBackdrop: document.getElementById("modalBackdrop"),
     modalCloseBtn: document.getElementById("modalCloseBtn"),
+    modalPrefMapView: document.getElementById("modalPrefMapView"),
+    modalPrefBlockTag: document.getElementById("modalPrefBlockTag"),
+    modalPrefMapTitle: document.getElementById("modalPrefMapTitle"),
+    modalPrefMapSubtitle: document.getElementById("modalPrefMapSubtitle"),
+    prefRegionMapGrid: document.getElementById("prefRegionMapGrid"),
     modalPrefView: document.getElementById("modalPrefView"),
+    backToPrefMapBtn: document.getElementById("backToPrefMapBtn"),
     modalPrefRegion: document.getElementById("modalPrefRegion"),
     modalTitle: document.getElementById("modalTitle"),
     modalPrefSubtitle: document.getElementById("modalPrefSubtitle"),
@@ -271,7 +280,7 @@
       countEl.textContent = `${list.length}名`;
 
       tile.append(nameEl, countEl);
-      tile.addEventListener("click", () => openPrefModal(pref.code, list));
+      tile.addEventListener("click", () => openPrefMapModal(pref.code, list));
       els.japanTileMap.appendChild(tile);
     });
 
@@ -286,7 +295,7 @@
         pill.type = "button";
         pill.className = "zero-pill";
         pill.textContent = pref.short;
-        pill.addEventListener("click", () => openPrefModal(pref.code, []));
+        pill.addEventListener("click", () => openPrefMapModal(pref.code, []));
         els.zeroPrefPills.appendChild(pill);
       });
     }
@@ -298,6 +307,8 @@
     filtered.forEach((cand, idx) => {
       const card = createCandidateCard(cand, () => {
         state.modalPrefCode = null;
+        state.modalRegionName = null;
+        state.cameFromRegionList = false;
         state.modalList = filtered;
         state.modalIndex = idx;
         openProfileModal();
@@ -306,20 +317,136 @@
     });
   }
 
-  function openPrefModal(prefCode, list) {
+  function matchCandidateRegion(prefCode, cand) {
+    const mapCfg = (window.PREF_REGIONS_MAP || {})[prefCode];
+    if (!mapCfg || !mapCfg.regions || mapCfg.regions.length === 0) return null;
+    const pref = PREF_BY_CODE[prefCode];
+    const clean = (cand.constituency || "").replace(pref ? pref.name : "", "");
+    const hit = mapCfg.regions.find((r) =>
+      r.keywords.some((kw) => clean.includes(kw) || (cand.constituency || "").includes(kw))
+    );
+    return (hit || mapCfg.regions[0]).id;
+  }
+
+  function cleanConstituencyLabel(prefCode, rawConstituency) {
+    const pref = PREF_BY_CODE[prefCode];
+    let s = rawConstituency || "";
+    if (pref && s.startsWith(pref.name)) {
+      s = s.slice(pref.name.length);
+    }
+    return s.replace(/^[（(](.+)[）)]$/, "$1") || rawConstituency;
+  }
+
+  /* 第2段階：県単位の地域別マップを開く */
+  function openPrefMapModal(prefCode, list) {
     const pref = PREF_BY_CODE[prefCode];
     state.modalPrefCode = prefCode;
+    state.modalPrefFiltered = list;
+    state.modalRegionName = null;
+
+    const mapCfg = (window.PREF_REGIONS_MAP || {})[prefCode];
+    if (!mapCfg) {
+      openRegionListModal(pref ? pref.name : "地域一覧", list, false);
+      return;
+    }
+
+    els.modalPrefBlockTag.textContent = pref ? pref.regionLabel : "";
+    els.modalPrefMapTitle.textContent = pref ? `${pref.name} 地域別マップ（${list.length}名）` : "地域別マップ";
+    els.modalPrefMapSubtitle.textContent = "見たい地域名、または赤い枠の選挙区タイルをクリックすると候補者が表示されます";
+
+    const byRegion = new Map();
+    mapCfg.regions.forEach((r) => byRegion.set(r.id, []));
+    list.forEach((cand) => {
+      const rid = matchCandidateRegion(prefCode, cand);
+      if (byRegion.has(rid)) {
+        byRegion.get(rid).push(cand);
+      }
+    });
+
+    els.prefRegionMapGrid.innerHTML = "";
+    els.prefRegionMapGrid.style.gridTemplateColumns = `repeat(${mapCfg.cols || 2}, minmax(0, 1fr))`;
+
+    mapCfg.regions.forEach((reg) => {
+      const regList = byRegion.get(reg.id) || [];
+      const block = document.createElement("div");
+      block.className = `region-block${regList.length > 0 ? " has-cands" : ""}`;
+      block.style.background = reg.color || "#f3f4f6";
+      block.style.gridColumn = reg.col;
+      block.style.gridRow = reg.row;
+
+      const headBtn = document.createElement("button");
+      headBtn.type = "button";
+      headBtn.className = "region-block-head";
+      headBtn.innerHTML = `<span class="region-block-title">${reg.name}</span><span class="region-block-count">${regList.length}名 ＞</span>`;
+      headBtn.addEventListener("click", () => {
+        openRegionListModal(`${pref ? pref.name + " " : ""}${reg.name}`, regList, true);
+      });
+      block.appendChild(headBtn);
+
+      if (regList.length > 0) {
+        // 選挙区ごとにグループ化してタイル表示
+        const byConst = new Map();
+        regList.forEach((c) => {
+          const label = cleanConstituencyLabel(prefCode, c.constituency);
+          if (!byConst.has(label)) byConst.set(label, []);
+          byConst.get(label).push(c);
+        });
+
+        const wrap = document.createElement("div");
+        wrap.className = "const-tiles-wrap";
+        byConst.forEach((cands, label) => {
+          const tileBtn = document.createElement("button");
+          tileBtn.type = "button";
+          tileBtn.className = "const-tile";
+          tileBtn.innerHTML = `<span class="const-tile-icon">●</span><span>${label}</span>${cands.length > 1 ? `<span class="const-tile-num">${cands.length}</span>` : ""}`;
+          tileBtn.addEventListener("click", () => {
+            if (cands.length === 1) {
+              state.modalRegionName = `${pref ? pref.name + " " : ""}${reg.name}`;
+              state.cameFromRegionList = false;
+              state.modalList = regList;
+              state.modalIndex = regList.indexOf(cands[0]);
+              openProfileModal();
+            } else {
+              openRegionListModal(`${pref ? pref.name + " " : ""}${label}`, cands, true);
+            }
+          });
+          wrap.appendChild(tileBtn);
+        });
+        block.appendChild(wrap);
+      } else {
+        const emptyNote = document.createElement("div");
+        emptyNote.className = "region-empty-note";
+        emptyNote.textContent = "候補予定者 募集中（クリックで応募案内）";
+        block.appendChild(emptyNote);
+      }
+
+      els.prefRegionMapGrid.appendChild(block);
+    });
+
+    els.modalPrefMapView.hidden = false;
+    els.modalPrefView.hidden = true;
+    els.modalProfileView.hidden = true;
+    showModal();
+  }
+
+  /* 地域別一覧ビュー */
+  function openRegionListModal(regionTitle, list, allowBackToMap) {
+    state.modalRegionName = regionTitle;
     state.modalList = list;
+    state.cameFromRegionList = true;
 
     if (list.length === 1) {
+      state.cameFromRegionList = false;
       state.modalIndex = 0;
       openProfileModal();
       return;
     }
 
+    const pref = state.modalPrefCode ? PREF_BY_CODE[state.modalPrefCode] : null;
+    els.backToPrefMapBtn.hidden = !allowBackToMap || !state.modalPrefCode;
     els.modalPrefRegion.textContent = pref ? pref.regionLabel : "";
-    els.modalTitle.textContent = pref ? `${pref.name}の公認候補予定者` : "候補予定者一覧";
-    els.modalPrefSubtitle.textContent = `${list.length}名の公認候補予定者が表示されています（クリックで大きなプロフィールを表示）`;
+    els.modalTitle.textContent = `${regionTitle} の公認候補予定者`;
+    els.modalPrefSubtitle.textContent = `${list.length}名の公認候補予定者がいます（クリックで大きなプロフィールを表示）`;
 
     els.modalPrefCandidates.innerHTML = "";
     if (list.length === 0) {
@@ -335,6 +462,7 @@
       });
     }
 
+    els.modalPrefMapView.hidden = true;
     els.modalPrefView.hidden = false;
     els.modalProfileView.hidden = true;
     showModal();
@@ -344,7 +472,15 @@
     const cand = state.modalList[state.modalIndex];
     if (!cand) return;
 
-    els.backToPrefBtn.hidden = !state.modalPrefCode || state.modalList.length <= 1;
+    if (state.cameFromRegionList && state.modalList.length > 1) {
+      els.backToPrefBtn.hidden = false;
+      els.backToPrefBtn.textContent = "← 地域一覧へ戻る";
+    } else if (state.modalPrefCode) {
+      els.backToPrefBtn.hidden = false;
+      els.backToPrefBtn.textContent = "← 県別マップへ戻る";
+    } else {
+      els.backToPrefBtn.hidden = true;
+    }
     els.profileIndexText.textContent = `${state.modalIndex + 1} / ${state.modalList.length}`;
     els.prevCandBtn.disabled = state.modalIndex <= 0;
     els.nextCandBtn.disabled = state.modalIndex >= state.modalList.length - 1;
@@ -399,6 +535,7 @@
 
     els.profileText.textContent = cand.profile || "プロフィール情報は準備中です。";
 
+    els.modalPrefMapView.hidden = true;
     els.modalPrefView.hidden = true;
     els.modalProfileView.hidden = false;
     showModal();
@@ -467,9 +604,17 @@
       if (e.key === "Escape" && !els.modalBackdrop.hidden) closeModal();
     });
 
-    els.backToPrefBtn.addEventListener("click", () => {
+    els.backToPrefMapBtn.addEventListener("click", () => {
       if (state.modalPrefCode) {
-        openPrefModal(state.modalPrefCode, state.modalList);
+        openPrefMapModal(state.modalPrefCode, state.modalPrefFiltered);
+      }
+    });
+
+    els.backToPrefBtn.addEventListener("click", () => {
+      if (state.cameFromRegionList && state.modalList.length > 1) {
+        openRegionListModal(state.modalRegionName || "地域一覧", state.modalList, Boolean(state.modalPrefCode));
+      } else if (state.modalPrefCode) {
+        openPrefMapModal(state.modalPrefCode, state.modalPrefFiltered);
       }
     });
 

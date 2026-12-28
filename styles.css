@@ -972,3 +972,124 @@ body {
 .site-footer a {
   color: var(--orange-dark);
 }
+
+/* 県単位の地域別マップ（第2段階） */
+.pref-region-map-grid {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .pref-region-map-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .region-block {
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+}
+
+.region-block {
+  border-radius: 14px;
+  padding: 14px;
+  border: 2px solid rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+
+.region-block.has-cands {
+  border-color: rgba(229, 0, 18, 0.35);
+}
+
+.region-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  width: 100%;
+  text-align: left;
+}
+
+.region-block-head:hover {
+  border-color: var(--red);
+  background: #fff;
+}
+
+.region-block-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--ink);
+}
+
+.region-block-count {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.region-block.has-cands .region-block-count {
+  background: var(--red);
+  color: #fff;
+}
+
+.const-tiles-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.const-tile {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #fff;
+  border: 1.5px solid var(--red);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform 0.1s, background 0.12s;
+}
+
+.const-tile:hover {
+  transform: translateY(-1px);
+  background: var(--red-soft);
+}
+
+.const-tile-icon {
+  color: var(--red);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.const-tile-num {
+  background: var(--red);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 999px;
+}
+
+.region-empty-note {
+  font-size: 12px;
+  color: var(--sub);
+  padding: 4px 4px 0;
+}
+

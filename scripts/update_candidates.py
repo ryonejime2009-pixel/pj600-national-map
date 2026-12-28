@@ -50,7 +50,7 @@ PREF_MASTER: dict[str, tuple[int, str, str]] = {
     "n28_hyogo": (28, "兵庫県", "兵庫"),
     "n29_nara": (29, "奈良県", "奈良"),
     "n30_wakayama": (30, "和歌山県", "和歌山"),
-    "n31_tottori": (31, "鳥取県", "鳥取"),
+    "n31_totori": (31, "鳥取県", "鳥取"),
     "n32_shimane": (32, "島根県", "島根"),
     "n33_okayama": (33, "岡山県", "岡山"),
     "n34_hiroshima": (34, "広島県", "広島"),
