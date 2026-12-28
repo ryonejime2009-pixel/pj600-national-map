@@ -321,9 +321,12 @@
     const mapCfg = (window.PREF_REGIONS_MAP || {})[prefCode];
     if (!mapCfg || !mapCfg.regions || mapCfg.regions.length === 0) return null;
     const pref = PREF_BY_CODE[prefCode];
-    const clean = (cand.constituency || "").replace(pref ? pref.name : "", "");
+    let clean = cand.constituency || "";
+    if (pref && clean.startsWith(pref.name)) {
+      clean = clean.slice(pref.name.length);
+    }
     const hit = mapCfg.regions.find((r) =>
-      r.keywords.some((kw) => clean.includes(kw) || (cand.constituency || "").includes(kw))
+      r.keywords.some((kw) => clean.includes(kw))
     );
     return (hit || mapCfg.regions[0]).id;
   }
