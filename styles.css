@@ -689,8 +689,8 @@ body {
   background: #fff;
   border-radius: 18px;
   width: 100%;
-  max-width: 820px;
-  max-height: 90vh;
+  max-width: 980px;
+  max-height: 92vh;
   overflow-y: auto;
   position: relative;
   padding: 26px 24px 28px;
@@ -973,14 +973,14 @@ body {
   color: var(--orange-dark);
 }
 
-/* 県単位の地域別マップ（第2段階） */
+/* 県単位の地域別マップ（第2段階：顔写真カード一覧型） */
 .pref-region-map-grid {
   display: grid;
-  gap: 10px;
+  gap: 14px;
   margin-top: 8px;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 680px) {
   .pref-region-map-grid {
     grid-template-columns: 1fr !important;
   }
@@ -991,17 +991,17 @@ body {
 }
 
 .region-block {
-  border-radius: 14px;
-  padding: 14px;
-  border: 2px solid rgba(0, 0, 0, 0.06);
+  background: #ffffff;
+  border-radius: 12px;
+  border: 2px solid #e2e8f0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
 }
 
 .region-block.has-cands {
-  border-color: rgba(229, 0, 18, 0.35);
+  border-color: #f97316;
 }
 
 .region-block-head {
@@ -1010,18 +1010,25 @@ body {
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.72);
-  padding: 8px 12px;
-  border-radius: 10px;
-  border: 1.5px solid transparent;
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   font-family: inherit;
   width: 100%;
   text-align: left;
+  transition: filter 0.12s;
 }
 
 .region-block-head:hover {
-  border-color: var(--red);
-  background: #fff;
+  filter: brightness(0.96);
+}
+
+.region-block.has-cands .region-block-head {
+  background: linear-gradient(135deg, #ff8800 0%, #ea580c 100%) !important;
+}
+
+.region-block.has-cands .region-block-title {
+  color: #ffffff;
 }
 
 .region-block-title {
@@ -1035,61 +1042,82 @@ body {
   font-weight: 900;
   padding: 2px 9px;
   border-radius: 999px;
-  background: #e5e7eb;
+  background: rgba(255, 255, 255, 0.85);
   color: var(--sub);
   white-space: nowrap;
 }
 
 .region-block.has-cands .region-block-count {
-  background: var(--red);
-  color: #fff;
+  background: #ffffff;
+  color: #c2410c;
 }
 
-.const-tiles-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+.photo-cards-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+  gap: 10px;
+  padding: 12px;
+  background: #ffffff;
 }
 
-.const-tile {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: #fff;
-  border: 1.5px solid var(--red);
+.photo-mini-card {
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
   border-radius: 8px;
-  padding: 6px 10px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink);
+  overflow: hidden;
+  padding: 0;
   cursor: pointer;
-  transition: transform 0.1s, background 0.12s;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
 }
 
-.const-tile:hover {
-  transform: translateY(-1px);
-  background: var(--red-soft);
+.photo-mini-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--red);
+  box-shadow: 0 6px 14px rgba(229, 0, 18, 0.15);
 }
 
-.const-tile-icon {
-  color: var(--red);
-  font-size: 12px;
-  line-height: 1;
-}
-
-.const-tile-num {
-  background: var(--red);
-  color: #fff;
+.photo-mini-area {
+  background: #1e293b;
+  color: #ffffff;
   font-size: 10px;
+  font-weight: 700;
+  padding: 3px 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.photo-mini-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+.photo-mini-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-mini-name {
+  font-size: 12px;
   font-weight: 900;
-  padding: 1px 5px;
-  border-radius: 999px;
+  color: var(--ink);
+  padding: 5px 4px 6px;
+  line-height: 1.2;
 }
 
 .region-empty-note {
   font-size: 12px;
   color: var(--sub);
-  padding: 4px 4px 0;
+  padding: 14px;
+  text-align: center;
 }
 

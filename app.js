@@ -351,8 +351,8 @@
     }
 
     els.modalPrefBlockTag.textContent = pref ? pref.regionLabel : "";
-    els.modalPrefMapTitle.textContent = pref ? `${pref.name} 地域別マップ（${list.length}名）` : "地域別マップ";
-    els.modalPrefMapSubtitle.textContent = "見たい地域名、または赤い枠の選挙区タイルをクリックすると候補者が表示されます";
+    els.modalPrefMapTitle.textContent = pref ? `${pref.name} 地域別 候補予定者マップ（${list.length}名）` : "地域別マップ";
+    els.modalPrefMapSubtitle.textContent = "各候補者の顔写真をクリックすると、大きなプロフィール画面が開きます";
 
     const byRegion = new Map();
     mapCfg.regions.forEach((r) => byRegion.set(r.id, []));
@@ -370,53 +370,59 @@
       const regList = byRegion.get(reg.id) || [];
       const block = document.createElement("div");
       block.className = `region-block${regList.length > 0 ? " has-cands" : ""}`;
-      block.style.background = reg.color || "#f3f4f6";
       block.style.gridColumn = reg.col;
       block.style.gridRow = reg.row;
 
       const headBtn = document.createElement("button");
       headBtn.type = "button";
       headBtn.className = "region-block-head";
-      headBtn.innerHTML = `<span class="region-block-title">${reg.name}</span><span class="region-block-count">${regList.length}名 ＞</span>`;
+      headBtn.style.background = reg.color || "#f3f4f6";
+      headBtn.innerHTML = `<span class="region-block-title">${reg.name}</span><span class="region-block-count">${regList.length}名</span>`;
       headBtn.addEventListener("click", () => {
         openRegionListModal(`${pref ? pref.name + " " : ""}${reg.name}`, regList, true);
       });
       block.appendChild(headBtn);
 
       if (regList.length > 0) {
-        // 選挙区ごとにグループ化してタイル表示
-        const byConst = new Map();
-        regList.forEach((c) => {
-          const label = cleanConstituencyLabel(prefCode, c.constituency);
-          if (!byConst.has(label)) byConst.set(label, []);
-          byConst.get(label).push(c);
-        });
-
         const wrap = document.createElement("div");
-        wrap.className = "const-tiles-wrap";
-        byConst.forEach((cands, label) => {
-          const tileBtn = document.createElement("button");
-          tileBtn.type = "button";
-          tileBtn.className = "const-tile";
-          tileBtn.innerHTML = `<span class="const-tile-icon">●</span><span>${label}</span>${cands.length > 1 ? `<span class="const-tile-num">${cands.length}</span>` : ""}`;
-          tileBtn.addEventListener("click", () => {
-            if (cands.length === 1) {
-              state.modalRegionName = `${pref ? pref.name + " " : ""}${reg.name}`;
-              state.cameFromRegionList = false;
-              state.modalList = regList;
-              state.modalIndex = regList.indexOf(cands[0]);
-              openProfileModal();
-            } else {
-              openRegionListModal(`${pref ? pref.name + " " : ""}${label}`, cands, true);
-            }
+        wrap.className = "photo-cards-wrap";
+        regList.forEach((cand, idx) => {
+          const areaLabel = cleanConstituencyLabel(prefCode, cand.constituency);
+          const cardBtn = document.createElement("button");
+          cardBtn.type = "button";
+          cardBtn.className = "photo-mini-card";
+
+          const areaEl = document.createElement("div");
+          areaEl.className = "photo-mini-area";
+          areaEl.textContent = areaLabel;
+
+          const imgWrap = document.createElement("div");
+          imgWrap.className = "photo-mini-img-wrap";
+          const img = document.createElement("img");
+          img.src = cand.photoThumbUrl || cand.photoUrl || "";
+          img.alt = cand.name;
+          img.loading = "lazy";
+          imgWrap.appendChild(img);
+
+          const nameEl = document.createElement("div");
+          nameEl.className = "photo-mini-name";
+          nameEl.textContent = cand.name;
+
+          cardBtn.append(areaEl, imgWrap, nameEl);
+          cardBtn.addEventListener("click", () => {
+            state.modalRegionName = `${pref ? pref.name + " " : ""}${reg.name}`;
+            state.cameFromRegionList = false;
+            state.modalList = regList;
+            state.modalIndex = idx;
+            openProfileModal();
           });
-          wrap.appendChild(tileBtn);
+          wrap.appendChild(cardBtn);
         });
         block.appendChild(wrap);
       } else {
         const emptyNote = document.createElement("div");
         emptyNote.className = "region-empty-note";
-        emptyNote.textContent = "候補予定者 募集中（クリックで応募案内）";
+        emptyNote.textContent = "候補予定者 募集中（地域名をクリックで応募案内）";
         block.appendChild(emptyNote);
       }
 
