@@ -373,18 +373,18 @@ body {
   border: 1px solid #cbd5e1;
 }
 
-/* Japan Tile Map Grid (14 columns x 11 rows) */
+/* Japan Tile Map Grid (15 columns) */
 .japan-tile-map {
   display: grid;
-  grid-template-columns: repeat(14, minmax(0, 1fr));
-  grid-auto-rows: minmax(46px, auto);
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  grid-auto-rows: minmax(44px, auto);
   gap: 4px;
-  max-width: 700px;
+  max-width: 740px;
   margin: 0 auto;
 }
 
 .pref-tile {
-  border: 1.5px solid transparent;
+  border: 1.5px solid rgba(0, 0, 0, 0.08);
   border-radius: 7px;
   padding: 4px 2px;
   display: flex;
@@ -393,15 +393,9 @@ body {
   justify-content: center;
   cursor: pointer;
   font-family: inherit;
-  transition: transform 0.12s, box-shadow 0.12s;
-  min-height: 46px;
+  transition: transform 0.12s, box-shadow 0.12s, background 0.15s, border-color 0.15s, color 0.15s;
+  min-height: 44px;
   position: relative;
-}
-
-.pref-tile:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  z-index: 2;
 }
 
 .pref-tile.region-hokkaido { background: var(--c-hokkaido); }
@@ -416,6 +410,31 @@ body {
 .pref-tile.has-candidates {
   background: #fff;
   border: 2px solid var(--red);
+}
+
+.pref-tile.is-okinawa {
+  margin-top: 6px;
+}
+
+.pref-tile:hover,
+.pref-tile.is-selected {
+  background: var(--red) !important;
+  border-color: var(--red) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(229, 0, 18, 0.28);
+  z-index: 3;
+}
+
+.pref-tile:hover .pref-name,
+.pref-tile.is-selected .pref-name {
+  color: #fff;
+}
+
+.pref-tile:hover .pref-count,
+.pref-tile.is-selected .pref-count {
+  background: #fff !important;
+  color: var(--red) !important;
+  opacity: 1;
 }
 
 .pref-tile .pref-name {

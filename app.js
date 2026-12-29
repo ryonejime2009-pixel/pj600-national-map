@@ -2,58 +2,60 @@
   "use strict";
 
   const PREF_LAYOUT = [
-    { code: "n01_hokkaido", short: "北海道", name: "北海道", region: "hokkaido", regionLabel: "北海道", col: "12 / 14", row: "1 / 3" },
-    { code: "n02_aomori", short: "青森", name: "青森県", region: "tohoku", regionLabel: "東北", col: "12 / 14", row: "3" },
-    { code: "n05_akita", short: "秋田", name: "秋田県", region: "tohoku", regionLabel: "東北", col: "12", row: "4" },
-    { code: "n03_iwate", short: "岩手", name: "岩手県", region: "tohoku", regionLabel: "東北", col: "13", row: "4" },
-    { code: "n06_yamagata", short: "山形", name: "山形県", region: "tohoku", regionLabel: "東北", col: "12", row: "5" },
-    { code: "n04_miyagi", short: "宮城", name: "宮城県", region: "tohoku", regionLabel: "東北", col: "13", row: "5" },
-    { code: "n17_ishikawa", short: "石川", name: "石川県", region: "chubu", regionLabel: "北陸信越", col: "9", row: "6" },
-    { code: "n16_toyama", short: "富山", name: "富山県", region: "chubu", regionLabel: "北陸信越", col: "10", row: "6" },
-    { code: "n15_nigata", short: "新潟", name: "新潟県", region: "chubu", regionLabel: "北陸信越", col: "11", row: "6" },
-    { code: "n07_fukushima", short: "福島", name: "福島県", region: "tohoku", regionLabel: "東北", col: "12 / 14", row: "6" },
+    { code: "n01_hokkaido", short: "北海道", name: "北海道", region: "hokkaido", regionLabel: "北海道", col: "14 / 16", row: "1 / 3" },
+    { code: "n02_aomori", short: "青森", name: "青森県", region: "tohoku", regionLabel: "東北", col: "14 / 16", row: "3" },
+    { code: "n05_akita", short: "秋田", name: "秋田県", region: "tohoku", regionLabel: "東北", col: "14", row: "4" },
+    { code: "n03_iwate", short: "岩手", name: "岩手県", region: "tohoku", regionLabel: "東北", col: "15", row: "4" },
+    { code: "n06_yamagata", short: "山形", name: "山形県", region: "tohoku", regionLabel: "東北", col: "14", row: "5" },
+    { code: "n04_miyagi", short: "宮城", name: "宮城県", region: "tohoku", regionLabel: "東北", col: "15", row: "5" },
 
-    { code: "n18_fukui", short: "福井", name: "福井県", region: "chubu", regionLabel: "北陸信越", col: "9", row: "7" },
-    { code: "n20_nagano", short: "長野", name: "長野県", region: "chubu", regionLabel: "北陸信越", col: "10", row: "7" },
-    { code: "n10_gunma", short: "群馬", name: "群馬県", region: "kanto", regionLabel: "北関東", col: "11", row: "7" },
-    { code: "n09_totigi", short: "栃木", name: "栃木県", region: "kanto", regionLabel: "北関東", col: "12", row: "7" },
-    { code: "n08_ibaraki", short: "茨城", name: "茨城県", region: "kanto", regionLabel: "北関東", col: "13", row: "7" },
+    { code: "n17_ishikawa", short: "石川", name: "石川県", region: "chubu", regionLabel: "北陸信越", col: "11", row: "6" },
+    { code: "n16_toyama", short: "富山", name: "富山県", region: "chubu", regionLabel: "北陸信越", col: "12", row: "6" },
+    { code: "n15_nigata", short: "新潟", name: "新潟県", region: "chubu", regionLabel: "北陸信越", col: "13", row: "6" },
+    { code: "n07_fukushima", short: "福島", name: "福島県", region: "tohoku", regionLabel: "東北", col: "14 / 16", row: "6" },
 
-    { code: "n32_shimane", short: "島根", name: "島根県", region: "chugoku", regionLabel: "中国", col: "4", row: "8" },
-    { code: "n31_totori", short: "鳥取", name: "鳥取県", region: "chugoku", regionLabel: "中国", col: "5", row: "8" },
-    { code: "n28_hyogo", short: "兵庫", name: "兵庫県", region: "kinki", regionLabel: "近畿", col: "6", row: "8" },
-    { code: "n26_kyoto", short: "京都", name: "京都府", region: "kinki", regionLabel: "近畿", col: "7", row: "8" },
-    { code: "n25_shiga", short: "滋賀", name: "滋賀県", region: "kinki", regionLabel: "近畿", col: "8", row: "8" },
-    { code: "n21_gifu", short: "岐阜", name: "岐阜県", region: "chubu", regionLabel: "東海", col: "10", row: "8" },
-    { code: "n19_yamanashi", short: "山梨", name: "山梨県", region: "chubu", regionLabel: "南関東・甲信", col: "11", row: "8" },
-    { code: "n11_saitama", short: "埼玉", name: "埼玉県", region: "kanto", regionLabel: "北関東", col: "12", row: "8" },
-    { code: "n12_chiba", short: "千葉", name: "千葉県", region: "kanto", regionLabel: "南関東", col: "13", row: "8" },
+    { code: "n18_fukui", short: "福井", name: "福井県", region: "chubu", regionLabel: "北陸信越", col: "11", row: "7" },
+    { code: "n20_nagano", short: "長野", name: "長野県", region: "chubu", regionLabel: "北陸信越", col: "12", row: "7" },
+    { code: "n10_gunma", short: "群馬", name: "群馬県", region: "kanto", regionLabel: "北関東", col: "13", row: "7" },
+    { code: "n09_totigi", short: "栃木", name: "栃木県", region: "kanto", regionLabel: "北関東", col: "14", row: "7" },
+    { code: "n08_ibaraki", short: "茨城", name: "茨城県", region: "kanto", regionLabel: "北関東", col: "15", row: "7" },
+
+    { code: "n32_shimane", short: "島根", name: "島根県", region: "chugoku", regionLabel: "中国", col: "6", row: "8" },
+    { code: "n31_totori", short: "鳥取", name: "鳥取県", region: "chugoku", regionLabel: "中国", col: "7", row: "8" },
+    { code: "n28_hyogo", short: "兵庫", name: "兵庫県", region: "kinki", regionLabel: "近畿", col: "8", row: "8" },
+    { code: "n26_kyoto", short: "京都", name: "京都府", region: "kinki", regionLabel: "近畿", col: "9", row: "8" },
+    { code: "n25_shiga", short: "滋賀", name: "滋賀県", region: "kinki", regionLabel: "近畿", col: "10", row: "8" },
+    { code: "n21_gifu", short: "岐阜", name: "岐阜県", region: "chubu", regionLabel: "東海", col: "11", row: "8" },
+    { code: "n19_yamanashi", short: "山梨", name: "山梨県", region: "chubu", regionLabel: "南関東・甲信", col: "12", row: "8" },
+    { code: "n11_saitama", short: "埼玉", name: "埼玉県", region: "kanto", regionLabel: "北関東", col: "13", row: "8" },
+    { code: "n13_tokyo", short: "東京", name: "東京都", region: "kanto", regionLabel: "東京", col: "14", row: "8" },
+    { code: "n12_chiba", short: "千葉", name: "千葉県", region: "kanto", regionLabel: "南関東", col: "15", row: "8 / 10" },
 
     { code: "n41_saga", short: "佐賀", name: "佐賀県", region: "kyushu", regionLabel: "九州", col: "1", row: "9" },
     { code: "n40_fukuoka", short: "福岡", name: "福岡県", region: "kyushu", regionLabel: "九州", col: "2", row: "9" },
-    { code: "n35_yamaguchi", short: "山口", name: "山口県", region: "chugoku", regionLabel: "中国", col: "3", row: "9" },
-    { code: "n34_hiroshima", short: "広島", name: "広島県", region: "chugoku", regionLabel: "中国", col: "4", row: "9" },
-    { code: "n33_okayama", short: "岡山", name: "岡山県", region: "chugoku", regionLabel: "中国", col: "5", row: "9" },
-    { code: "n27_osaka", short: "大阪", name: "大阪府", region: "kinki", regionLabel: "近畿", col: "7", row: "9" },
-    { code: "n24_mie", short: "三重", name: "三重県", region: "kinki", regionLabel: "東海・近畿", col: "8", row: "9" },
-    { code: "n23_aichi", short: "愛知", name: "愛知県", region: "chubu", regionLabel: "東海", col: "9", row: "9" },
-    { code: "n22_shizuoka", short: "静岡", name: "静岡県", region: "chubu", regionLabel: "東海", col: "10", row: "9" },
-    { code: "n14_kanagawa", short: "神奈川", name: "神奈川県", region: "kanto", regionLabel: "南関東", col: "11", row: "9" },
-    { code: "n13_tokyo", short: "東京", name: "東京都", region: "kanto", regionLabel: "東京", col: "12", row: "9" },
+    { code: "n44_oita", short: "大分", name: "大分県", region: "kyushu", regionLabel: "九州", col: "3", row: "9" },
+    { code: "n35_yamaguchi", short: "山口", name: "山口県", region: "chugoku", regionLabel: "中国", col: "5", row: "9" },
+    { code: "n34_hiroshima", short: "広島", name: "広島県", region: "chugoku", regionLabel: "中国", col: "6", row: "9" },
+    { code: "n33_okayama", short: "岡山", name: "岡山県", region: "chugoku", regionLabel: "中国", col: "7", row: "9" },
+    { code: "n27_osaka", short: "大阪", name: "大阪府", region: "kinki", regionLabel: "近畿", col: "8", row: "9" },
+    { code: "n29_nara", short: "奈良", name: "奈良県", region: "kinki", regionLabel: "近畿", col: "9", row: "9" },
+    { code: "n24_mie", short: "三重", name: "三重県", region: "kinki", regionLabel: "東海・近畿", col: "10", row: "9" },
+    { code: "n23_aichi", short: "愛知", name: "愛知県", region: "chubu", regionLabel: "東海", col: "11", row: "9" },
+    { code: "n22_shizuoka", short: "静岡", name: "静岡県", region: "chubu", regionLabel: "東海", col: "12", row: "9" },
+    { code: "n14_kanagawa", short: "神奈川", name: "神奈川県", region: "kanto", regionLabel: "南関東", col: "13 / 15", row: "9" },
 
     { code: "n42_nagasaki", short: "長崎", name: "長崎県", region: "kyushu", regionLabel: "九州", col: "1", row: "10" },
     { code: "n43_kumamoto", short: "熊本", name: "熊本県", region: "kyushu", regionLabel: "九州", col: "2", row: "10" },
-    { code: "n44_oita", short: "大分", name: "大分県", region: "kyushu", regionLabel: "九州", col: "3", row: "10" },
-    { code: "n38_ehime", short: "愛媛", name: "愛媛県", region: "shikoku", regionLabel: "四国", col: "5", row: "10" },
-    { code: "n37_kagawa", short: "香川", name: "香川県", region: "shikoku", regionLabel: "四国", col: "6", row: "10" },
-    { code: "n30_wakayama", short: "和歌山", name: "和歌山県", region: "kinki", regionLabel: "近畿", col: "7", row: "10" },
-    { code: "n29_nara", short: "奈良", name: "奈良県", region: "kinki", regionLabel: "近畿", col: "8", row: "10" },
+    { code: "n45_miyazaki", short: "宮崎", name: "宮崎県", region: "kyushu", regionLabel: "九州", col: "3", row: "10" },
+    { code: "n30_wakayama", short: "和歌山", name: "和歌山県", region: "kinki", regionLabel: "近畿", col: "8 / 10", row: "10" },
 
-    { code: "n47_okinawa", short: "沖縄", name: "沖縄県", region: "kyushu", regionLabel: "九州・沖縄", col: "1", row: "11" },
-    { code: "n46_kagoshima", short: "鹿児島", name: "鹿児島県", region: "kyushu", regionLabel: "九州", col: "2", row: "11" },
-    { code: "n45_miyazaki", short: "宮崎", name: "宮崎県", region: "kyushu", regionLabel: "九州", col: "3", row: "11" },
-    { code: "n39_kochi", short: "高知", name: "高知県", region: "shikoku", regionLabel: "四国", col: "5", row: "11" },
-    { code: "n36_tokushima", short: "徳島", name: "徳島県", region: "shikoku", regionLabel: "四国", col: "6", row: "11" },
+    { code: "n46_kagoshima", short: "鹿児島", name: "鹿児島県", region: "kyushu", regionLabel: "九州", col: "1 / 4", row: "11" },
+    { code: "n38_ehime", short: "愛媛", name: "愛媛県", region: "shikoku", regionLabel: "四国", col: "6", row: "11" },
+    { code: "n37_kagawa", short: "香川", name: "香川県", region: "shikoku", regionLabel: "四国", col: "7", row: "11" },
+
+    { code: "n47_okinawa", short: "沖縄", name: "沖縄県", region: "kyushu", regionLabel: "九州・沖縄", col: "1 / 3", row: "12" },
+    { code: "n39_kochi", short: "高知", name: "高知県", region: "shikoku", regionLabel: "四国", col: "6", row: "12" },
+    { code: "n36_tokushima", short: "徳島", name: "徳島県", region: "shikoku", regionLabel: "四国", col: "7", row: "12" },
   ];
 
   const PREF_BY_CODE = Object.fromEntries(PREF_LAYOUT.map((p) => [p.code, p]));
@@ -381,8 +383,9 @@
 
       const tile = document.createElement("button");
       tile.type = "button";
-      const isSelected = state.pref === pref.code;
-      tile.className = `pref-tile region-${pref.region}${list.length > 0 ? " has-candidates" : ""}${isSelected ? " is-selected" : ""}`;
+      const isSelected = state.pref === pref.code || state.modalPrefCode === pref.code;
+      const isOkinawa = pref.code === "n47_okinawa";
+      tile.className = `pref-tile region-${pref.region}${list.length > 0 ? " has-candidates" : ""}${isSelected ? " is-selected" : ""}${isOkinawa ? " is-okinawa" : ""}`;
       tile.style.gridColumn = pref.col;
       tile.style.gridRow = pref.row;
       tile.setAttribute("aria-label", `${pref.name}（${list.length}名）`);
@@ -396,7 +399,11 @@
       countEl.textContent = `${list.length}名`;
 
       tile.append(nameEl, countEl);
-      tile.addEventListener("click", () => openPrefMapModal(pref.code, list));
+      tile.addEventListener("click", () => {
+        els.japanTileMap.querySelectorAll(".pref-tile.is-selected").forEach((el) => el.classList.remove("is-selected"));
+        tile.classList.add("is-selected");
+        openPrefMapModal(pref.code, list);
+      });
       els.japanTileMap.appendChild(tile);
     });
 
