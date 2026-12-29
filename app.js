@@ -49,13 +49,13 @@
     { code: "n45_miyazaki", short: "宮崎", name: "宮崎県", region: "kyushu", regionLabel: "九州", col: "3", row: "10" },
     { code: "n30_wakayama", short: "和歌山", name: "和歌山県", region: "kinki", regionLabel: "近畿", col: "8 / 10", row: "10" },
 
-    { code: "n46_kagoshima", short: "鹿児島", name: "鹿児島県", region: "kyushu", regionLabel: "九州", col: "1 / 4", row: "11" },
-    { code: "n38_ehime", short: "愛媛", name: "愛媛県", region: "shikoku", regionLabel: "四国", col: "6", row: "11" },
-    { code: "n37_kagawa", short: "香川", name: "香川県", region: "shikoku", regionLabel: "四国", col: "7", row: "11" },
+    { code: "n46_kagoshima", short: "鹿児島", name: "鹿児島県", region: "kyushu", regionLabel: "九州", col: "2 / 4", row: "11" },
+    { code: "n38_ehime", short: "愛媛", name: "愛媛県", region: "shikoku", regionLabel: "四国", col: "6", row: "10" },
+    { code: "n37_kagawa", short: "香川", name: "香川県", region: "shikoku", regionLabel: "四国", col: "7", row: "10" },
 
-    { code: "n47_okinawa", short: "沖縄", name: "沖縄県", region: "kyushu", regionLabel: "九州・沖縄", col: "1 / 3", row: "12" },
-    { code: "n39_kochi", short: "高知", name: "高知県", region: "shikoku", regionLabel: "四国", col: "6", row: "12" },
-    { code: "n36_tokushima", short: "徳島", name: "徳島県", region: "shikoku", regionLabel: "四国", col: "7", row: "12" },
+    { code: "n47_okinawa", short: "沖縄", name: "沖縄県", region: "kyushu", regionLabel: "九州・沖縄", col: "1", row: "11" },
+    { code: "n39_kochi", short: "高知", name: "高知県", region: "shikoku", regionLabel: "四国", col: "6", row: "11" },
+    { code: "n36_tokushima", short: "徳島", name: "徳島県", region: "shikoku", regionLabel: "四国", col: "7", row: "11" },
   ];
 
   const PREF_BY_CODE = Object.fromEntries(PREF_LAYOUT.map((p) => [p.code, p]));
@@ -384,8 +384,8 @@
       const tile = document.createElement("button");
       tile.type = "button";
       const isSelected = state.pref === pref.code || state.modalPrefCode === pref.code;
-      const isOkinawa = pref.code === "n47_okinawa";
-      tile.className = `pref-tile region-${pref.region}${list.length > 0 ? " has-candidates" : ""}${isSelected ? " is-selected" : ""}${isOkinawa ? " is-okinawa" : ""}`;
+      const isShikokuTop = pref.code === "n38_ehime" || pref.code === "n37_kagawa";
+      tile.className = `pref-tile region-${pref.region}${list.length > 0 ? " has-candidates" : ""}${isSelected ? " is-selected" : ""}${isShikokuTop ? " is-shikoku-top" : ""}`;
       tile.style.gridColumn = pref.col;
       tile.style.gridRow = pref.row;
       tile.setAttribute("aria-label", `${pref.name}（${list.length}名）`);

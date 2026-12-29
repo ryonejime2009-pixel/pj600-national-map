@@ -385,7 +385,7 @@ body {
 
 .pref-tile {
   background: #fff;
-  border: 1px solid #fca5a5;
+  border: 1px solid var(--red);
   border-radius: 7px;
   padding: 4px 2px;
   display: flex;
@@ -404,8 +404,8 @@ body {
   border: 1px solid var(--red);
 }
 
-.pref-tile.is-okinawa {
-  margin-top: 6px;
+.pref-tile.is-shikoku-top {
+  margin-top: 4px;
 }
 
 .pref-tile:hover,
@@ -442,16 +442,8 @@ body {
   margin-top: 2px;
   padding: 1px 5px;
   border-radius: 999px;
-}
-
-.pref-tile.has-candidates .pref-count {
   background: var(--red);
   color: #fff;
-}
-
-.pref-tile:not(.has-candidates) .pref-count {
-  background: #f1f5f9;
-  color: var(--sub);
 }
 
 @media (max-width: 600px) {
