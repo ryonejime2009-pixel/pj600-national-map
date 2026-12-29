@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-29T12:29:09+09:00",
+  "updatedAt": "2026-12-29T19:42:09+09:00",
   "sourceUrl": "https://sanseito.jp/2020/candidate/",
   "targetGoal": 600,
-  "totalCount": 507,
+  "totalCount": 512,
   "kubunOptions": [
     {
       "code": "kubun_0",
@@ -12,7 +12,7 @@
     {
       "code": "kubun_1",
       "label": "県議会議員選挙",
-      "count": 78
+      "count": 79
     },
     {
       "code": "kubun_2",
@@ -22,12 +22,12 @@
     {
       "code": "kubun_3",
       "label": "市議会議員選挙",
-      "count": 345
+      "count": 348
     },
     {
       "code": "kubun_4",
       "label": "町議会議員選挙",
-      "count": 29
+      "count": 30
     },
     {
       "code": "kubun_5",
@@ -6194,7 +6194,7 @@
       "toukaihyoDate": "令和9年4月11日",
       "age": "56歳",
       "birthplace": "埼玉県富士見市",
-      "bio": "東京農業大学 工学部 卒業／代表取締役",
+      "bio": "東京農工大学 工学部 卒業／代表取締役",
       "sns": [
         {
           "type": "x",
@@ -6345,6 +6345,32 @@
           "url": "https://www.instagram.com/furujo_ayano"
         }
       ]
+    },
+    {
+      "id": "member18456",
+      "prefCode": "n37_kagawa",
+      "prefNumber": 37,
+      "prefName": "香川県",
+      "prefShort": "香川",
+      "blockCode": "b10_shikoku",
+      "blockName": "四国",
+      "kubunCode": "kubun_1",
+      "kubunName": "県議会議員選挙",
+      "dateCode": "date_1807401600",
+      "electionDateHeader": "令和9年4月11日(日)投開票",
+      "constituency": "香川県（高松市）",
+      "electionType": "県議会議員選挙",
+      "name": "大江 やすお",
+      "kana": "おおえ やすお",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/大江やすお.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/大江やすお-150x150.webp",
+      "profile": "1967年生まれ59歳。高松市出身。19歳で上京し23年間の音楽活動後、2011年に帰郷して運送業を始め、2024年に法人化。2022年6月参政党入党、2025年9月から県連会長。県民一人ひとりの思いに寄り添い、声を県政へ届け、夢と希望をかなえられる香川へ。",
+      "kokujiDate": "令和9年4月2日",
+      "toukaihyoDate": "令和9年4月11日",
+      "age": "59歳",
+      "birthplace": "香川県高松市",
+      "bio": "私立坂出第一高等学校 卒業 ／代表取締役",
+      "sns": []
     },
     {
       "id": "member18464",
@@ -8141,8 +8167,8 @@
       "electionType": "市議会議員選挙",
       "name": "五代 あさみ",
       "kana": "ごだい あさみ",
-      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/08/五代-あさみ.webp",
-      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/08/五代-あさみ-150x150.webp",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/五代-あさみ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/五代-あさみ-150x150.webp",
       "profile": "群馬県太田市在住。現在、訪問看護師として勤務しております。参政党の理念や政策に共感したことをきっかけに、政治に関心を持つようになりました。看護師として培ってきた経験を生かし、医療・福祉の現場の声や地域の皆様の声を市政へ届けてまいります。",
       "kokujiDate": "令和9年4月18日",
       "toukaihyoDate": "令和9年4月25日",
@@ -11705,6 +11731,10 @@
         {
           "type": "instagram",
           "url": "https://www.instagram.com/okunoharuna_sanseito?stkn=MXRzbHo0Mnd4MHJ0eA%3D%3D&utm_source=qr"
+        },
+        {
+          "type": "hp",
+          "url": "https://go2senkyo.com/seijika/201254"
         }
       ]
     },
@@ -13959,11 +13989,15 @@
       "sns": [
         {
           "type": "x",
-          "url": "https://x.com/nojijunnosuke?s=11%20"
+          "url": "https://x.com/nojijunnosuke?s=11"
         },
         {
           "type": "instagram",
-          "url": "https://www.instagram.com/nojijunnosuke?bqrl=MWk0NHQ3dm9hOHMxeA%3D%3D&utm_source=qr%20"
+          "url": "https://www.instagram.com/nojijunnosuke?bqrl=MWk0NHQ3dm9hOHMxeA%3D%3D&utm_source=qr"
+        },
+        {
+          "type": "youtube",
+          "url": "https://youtube.com/@nojijunnosuke?si=TwEg60nMAt4ByECx"
         },
         {
           "type": "hp",
@@ -14286,8 +14320,8 @@
       "electionType": "市議会議員選挙",
       "name": "あまかす 万伊子",
       "kana": "あまかす まいこ",
-      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/11/あまかす万伊子.webp",
-      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/11/あまかす万伊子-150x150.webp",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/あまかす万伊子.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/あまかす万伊子-150x150.webp",
       "profile": "静岡県沼津市在住、51歳。自動車部品製造業で約30年間、現場と管理職の両方を経験。3人の子どもを育てた母親として、地域の声に耳を傾け、中小企業支援を通じて地域経済を活性化し、沼津の未来をより豊かにするために活動していきます。",
       "kokujiDate": "令和9年4月18日",
       "toukaihyoDate": "令和9年4月25日",
@@ -14906,7 +14940,7 @@
       "sns": [
         {
           "type": "x",
-          "url": "https://x.com/yasunokohei"
+          "url": "https://x.com/yasuno1990"
         },
         {
           "type": "facebook",
@@ -14914,7 +14948,7 @@
         },
         {
           "type": "instagram",
-          "url": "https://www.instagram.com/yasuno_kohei?gwpx=MWphcW9ndmgyNmZ1bw=="
+          "url": "https://www.instagram.com/yasuno_kohei?hvrq=MWphcW9ndmgyNmZ1bw=="
         }
       ]
     },
@@ -16931,6 +16965,32 @@
       ]
     },
     {
+      "id": "member18256",
+      "prefCode": "n14_kanagawa",
+      "prefNumber": 14,
+      "prefName": "神奈川県",
+      "prefShort": "神奈川",
+      "blockCode": "b05_minamikanto",
+      "blockName": "南関東",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "神奈川県藤沢市",
+      "electionType": "市議会議員選挙",
+      "name": "大沢 くみこ",
+      "kana": "おおさわ くみこ",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/大沢くみこ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/大沢くみこ-150x150.webp",
+      "profile": "1983年生まれ、藤沢育ちの藤沢っ子。元保育士。二児の母。もつ煮屋と手作り小物の販売を行いながら、自治会や小学校を通して地域活動に積極的に参加。地域の声を藤沢市政に届け、安心安全で笑顔があふれる街づくりに挑みたい！藤沢市の新しい選択肢になりたいです！",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "43歳",
+      "birthplace": "神奈川県茅ヶ崎市",
+      "bio": "関東学院女子短期大学幼児教育科 卒業／自営業",
+      "sns": []
+    },
+    {
       "id": "member18286",
       "prefCode": "n26_kyoto",
       "prefNumber": 26,
@@ -17019,7 +17079,12 @@
       "age": "44歳",
       "birthplace": "兵庫県尼崎市",
       "bio": "私立神港学園神港高等学校普通科 卒業／会社役員（代表社員）",
-      "sns": []
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/tanshuji321"
+        }
+      ]
     },
     {
       "id": "member18293",
@@ -17206,6 +17271,32 @@
       ]
     },
     {
+      "id": "member18317",
+      "prefCode": "n14_kanagawa",
+      "prefNumber": 14,
+      "prefName": "神奈川県",
+      "prefShort": "神奈川",
+      "blockCode": "b05_minamikanto",
+      "blockName": "南関東",
+      "kubunCode": "kubun_4",
+      "kubunName": "町議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "神奈川県山北町",
+      "electionType": "町議会議員選挙",
+      "name": "尾﨑 あつひろ",
+      "kana": "おざき あつひろ",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/尾﨑あつひろ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/尾﨑あつひろ-150x150.webp",
+      "profile": "1965年神奈川県山北町生まれ 神奈川県警察事務職員として35年間勤務した。現在はわな猟師として有害鳥獣駆除を行い農家に対する支援を行う一方、ジビエ関連事業を行い町の産業として普及するよう活動している。",
+      "kokujiDate": "令和9年4月20日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "61歳",
+      "birthplace": "神奈川県足柄上郡山北町",
+      "bio": "神奈川県立西湘高等学校 卒業／一般社団法人 代表理事",
+      "sns": []
+    },
+    {
       "id": "member18318",
       "prefCode": "n45_miyazaki",
       "prefNumber": 45,
@@ -17233,6 +17324,41 @@
         {
           "type": "instagram",
           "url": "https://www.instagram.com/alice.wanderland.japan?avpt=bjJoMmVjbDJzMzN1&utm_source=qr"
+        }
+      ]
+    },
+    {
+      "id": "member18321",
+      "prefCode": "n15_nigata",
+      "prefNumber": 15,
+      "prefName": "新潟県",
+      "prefShort": "新潟",
+      "blockCode": "b06_hokushinetsu",
+      "blockName": "北陸信越",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "新潟県新発田市",
+      "electionType": "市議会議員選挙",
+      "name": "大内 ひろみ",
+      "kana": "おおうち ひろみ",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/大内ひろみ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/大内ひろみ-150x150.webp",
+      "profile": "1985年生まれ。福島県北塩原村出身。清和大学短期大学部卒業。元保育士、3児の母。原発事故を機に新発田市へ自主避難。オーガニックコーヒー事業、小学校PTA副会長、交通安全母の会、子ども会役員を経験。新潟オーガニック給食推進協会設立メンバー。",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "41歳",
+      "birthplace": "福島県北塩原村",
+      "bio": "清和大学短期大学部 児童総合学科 卒業／自営業",
+      "sns": [
+        {
+          "type": "facebook",
+          "url": "https://www.facebook.com/share/1BEtkYoHDv/?mibextid=wwXIfr"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/milimili.baby.romi_life?bqrl=anFzMWR3ZXNvd3k3&utm_source=qr"
         }
       ]
     },
@@ -17553,6 +17679,41 @@
         {
           "type": "instagram",
           "url": "https://www.instagram.com/mogami.hidetsugu/"
+        }
+      ]
+    },
+    {
+      "id": "member18448",
+      "prefCode": "n23_aichi",
+      "prefNumber": 23,
+      "prefName": "愛知県",
+      "prefShort": "愛知",
+      "blockCode": "b07_tokai",
+      "blockName": "東海",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "愛知県春日井市",
+      "electionType": "市議会議員選挙",
+      "name": "春日 まい",
+      "kana": "かすが まい",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/富田舞春日まい.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/富田舞春日まい-150x150.webp",
+      "profile": "春日井市生まれ、春日井市育ち。",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "39歳",
+      "birthplace": "愛知県春日井市",
+      "bio": "中京大学社会学部社会学科卒業／放課後等デイサービス職員",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/kasugamai3?s=11"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/kasugamai3?avpt=MzJ5ZzZkdGc2dTBk&utm_source=qr"
         }
       ]
     },
@@ -18086,8 +18247,8 @@
       "electionType": "市議会議員選挙",
       "name": "かんの よしひこ",
       "kana": "かんの よしひこ",
-      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/11/かんのよしひこ.webp",
-      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/11/かんのよしひこ-150x150.webp",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/かんのよしひこ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/かんのよしひこ-150x150.webp",
       "profile": "平成６年３月、仙台市育ち。３２歳。",
       "kokujiDate": "",
       "toukaihyoDate": "",
