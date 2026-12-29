@@ -278,6 +278,18 @@ body {
   color: var(--ink);
 }
 
+.control-item select:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.pref-tile.is-selected {
+  outline: 3px solid var(--orange);
+  outline-offset: 1px;
+  z-index: 3;
+}
+
 .reset-btn {
   font-family: inherit;
   font-size: 13px;

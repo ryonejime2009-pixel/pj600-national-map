@@ -25,62 +25,7 @@
   </header>
 
   <main class="container main-content">
-    <!-- 進捗ゲージセクション -->
-    <section class="progress-card" aria-label="擁立状況">
-      <div class="progress-top">
-        <div>
-          <span class="progress-kicker">2027年統一地方選挙 擁立状況</span>
-          <div class="progress-numbers">
-            <strong id="totalCountDisplay">0</strong>
-            <span class="unit">名 公認予定</span>
-            <span class="goal-text">／ 目標 <strong id="targetGoalDisplay">600</strong>名</span>
-          </div>
-        </div>
-        <div class="filtered-summary" id="filteredSummary">
-          表示中：<strong id="filteredCountDisplay">0</strong>名（<span id="coveredPrefDisplay">0</span>/47都道府県）
-        </div>
-      </div>
-      <div class="progress-track">
-        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
-        <div class="goal-marker" title="目標 600名">
-          <span>擁立目標 600</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- 選挙区分絞り込みバー -->
-    <section class="filter-section" aria-label="絞り込み検索">
-      <div class="filter-tabs" role="tablist" aria-label="選挙区分グループ">
-        <button type="button" class="filter-tab active" data-group="all">すべて</button>
-        <button type="button" class="filter-tab" data-group="pref_assembly">都道府県議（道・都・府・県）</button>
-        <button type="button" class="filter-tab" data-group="muni_assembly">市区町村議（区・市・町・村）</button>
-      </div>
-
-      <div class="filter-controls">
-        <label class="control-item">
-          <span class="control-label">詳細選挙区分</span>
-          <select id="kubunSelect">
-            <option value="all">すべての選挙区分</option>
-          </select>
-        </label>
-
-        <label class="control-item">
-          <span class="control-label">投開票日</span>
-          <select id="dateSelect">
-            <option value="all">すべての投開票日</option>
-          </select>
-        </label>
-
-        <label class="control-item search-item">
-          <span class="control-label">キーワード検索</span>
-          <input id="searchInput" type="search" placeholder="氏名・選挙区・都道府県で検索...">
-        </label>
-
-        <button type="button" id="resetFilterBtn" class="reset-btn">リセット</button>
-      </div>
-    </section>
-
-    <!-- 地図＆募集バナー 2カラム -->
+    <!-- 地図＆募集バナー 2カラム（ヘッダーの直下に配置） -->
     <section class="map-and-banner">
       <div class="map-panel">
         <div class="panel-head">
@@ -119,6 +64,75 @@
           </div>
         </div>
       </aside>
+    </section>
+
+    <!-- 進捗ゲージセクション -->
+    <section class="progress-card" aria-label="擁立状況">
+      <div class="progress-top">
+        <div>
+          <span class="progress-kicker">2027年統一地方選挙 擁立状況</span>
+          <div class="progress-numbers">
+            <strong id="totalCountDisplay">0</strong>
+            <span class="unit">名 公認予定</span>
+            <span class="goal-text">／ 目標 <strong id="targetGoalDisplay">600</strong>名</span>
+          </div>
+        </div>
+        <div class="filtered-summary" id="filteredSummary">
+          表示中：<strong id="filteredCountDisplay">0</strong>名（<span id="coveredPrefDisplay">0</span>/47都道府県）
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        <div class="goal-marker" title="目標 600名">
+          <span>擁立目標 600</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 選挙区分・都道府県・市区町村絞り込みバー -->
+    <section class="filter-section" aria-label="絞り込み検索">
+      <div class="filter-tabs" role="tablist" aria-label="選挙区分グループ">
+        <button type="button" class="filter-tab active" data-group="all">すべて</button>
+        <button type="button" class="filter-tab" data-group="pref_assembly">都道府県議（道・都・府・県）</button>
+        <button type="button" class="filter-tab" data-group="muni_assembly">市区町村議（区・市・町・村）</button>
+      </div>
+
+      <div class="filter-controls">
+        <label class="control-item">
+          <span class="control-label">都道府県</span>
+          <select id="prefSelect">
+            <option value="all">すべての都道府県</option>
+          </select>
+        </label>
+
+        <label class="control-item">
+          <span class="control-label">市区町村・選挙区</span>
+          <select id="citySelect" disabled>
+            <option value="all">都道府県を選択してください</option>
+          </select>
+        </label>
+
+        <label class="control-item">
+          <span class="control-label">詳細選挙区分</span>
+          <select id="kubunSelect">
+            <option value="all">すべての選挙区分</option>
+          </select>
+        </label>
+
+        <label class="control-item">
+          <span class="control-label">投開票日</span>
+          <select id="dateSelect">
+            <option value="all">すべての投開票日</option>
+          </select>
+        </label>
+
+        <label class="control-item search-item">
+          <span class="control-label">キーワード検索</span>
+          <input id="searchInput" type="search" placeholder="氏名・選挙区・都道府県で検索...">
+        </label>
+
+        <button type="button" id="resetFilterBtn" class="reset-btn">リセット</button>
+      </div>
     </section>
 
     <!-- 一覧セクション -->
