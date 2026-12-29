@@ -118,7 +118,7 @@ window.PREF_REGIONS_MAP = {
       { id: "kawasaki", name: "川崎エリア", col: "2", row: "1", color: "#dbeafe", keywords: ["川崎"] },
       { id: "yokohama", name: "横浜エリア", col: "2", row: "2", color: "#fee2e2", keywords: ["横浜"] },
       { id: "keno_sagamihara", name: "相模原・県央（厚木・大和・海老名）", col: "1", row: "1", color: "#dcfce7", keywords: ["相模原", "厚木", "大和", "海老名", "座間", "綾瀬", "愛川", "秦野", "伊勢原"] },
-      { id: "shonan_miura_seisho", name: "湘南・横須賀三浦・県西（藤沢・鎌倉・小田原）", col: "1", row: "2", color: "#fef3c7", keywords: ["藤沢", "茅ヶ崎", "平塚", "鎌倉", "逗子", "葉山", "横須賀", "三浦", "寒川", "大磯", "二宮", "小田原", "南足柄", "開成", "湯河原", "箱根"] },
+      { id: "shonan_miura_seisho", name: "湘南・横須賀三浦・県西（藤沢・鎌倉・小田原）", col: "1", row: "2", color: "#fef3c7", keywords: ["藤沢", "茅ヶ崎", "平塚", "鎌倉", "逗子", "葉山", "横須賀", "三浦", "寒川", "大磯", "二宮", "小田原", "南足柄", "開成", "湯河原", "箱根", "山北", "松田", "大井", "中井", "真鶴"] },
     ],
   },
   n15_nigata: {
