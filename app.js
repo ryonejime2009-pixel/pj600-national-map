@@ -162,19 +162,7 @@
   }
 
   function populateSelectors() {
-    // 都道府県プルダウン（コード順：北海道〜沖縄）
-    const prefCounts = new Map();
-    rawData.candidates.forEach((c) => {
-      prefCounts.set(c.prefCode, (prefCounts.get(c.prefCode) || 0) + 1);
-    });
-    const sortedPrefs = [...PREF_LAYOUT].sort((a, b) => a.code.localeCompare(b.code));
-    sortedPrefs.forEach((p) => {
-      const cnt = prefCounts.get(p.code) || 0;
-      const opt = document.createElement("option");
-      opt.value = p.code;
-      opt.textContent = `${p.name} (${cnt}名)`;
-      els.prefSelect.appendChild(opt);
-    });
+    updatePrefSelector();
 
     const kubuns = rawData.kubunOptions || [];
     kubuns.forEach((k) => {
@@ -201,6 +189,31 @@
     updateCitySelector();
   }
 
+  function updatePrefSelector() {
+    const matched = getCandidatesMatchingFilters({ ignorePref: true, ignoreCity: true });
+    const prefCounts = new Map();
+    matched.forEach((c) => {
+      prefCounts.set(c.prefCode, (prefCounts.get(c.prefCode) || 0) + 1);
+    });
+
+    els.prefSelect.innerHTML = "";
+    const allOpt = document.createElement("option");
+    allOpt.value = "all";
+    allOpt.textContent = "すべての都道府県";
+    els.prefSelect.appendChild(allOpt);
+
+    const sortedPrefs = [...PREF_LAYOUT].sort((a, b) => a.code.localeCompare(b.code));
+    sortedPrefs.forEach((p) => {
+      const cnt = prefCounts.get(p.code) || 0;
+      const opt = document.createElement("option");
+      opt.value = p.code;
+      opt.textContent = `${p.name} (${cnt}名)`;
+      els.prefSelect.appendChild(opt);
+    });
+
+    els.prefSelect.value = state.pref;
+  }
+
   function updateCitySelector() {
     els.citySelect.innerHTML = "";
     if (state.pref === "all") {
@@ -214,16 +227,20 @@
     }
 
     const pref = PREF_BY_CODE[state.pref];
+    const matched = getCandidatesMatchingFilters({ ignoreCity: true });
     const cityCounts = new Map();
-    rawData.candidates.forEach((c) => {
-      if (c.prefCode !== state.pref) return;
+    matched.forEach((c) => {
       const label = cleanConstituencyLabel(state.pref, c.constituency);
       cityCounts.set(label, (cityCounts.get(label) || 0) + 1);
     });
 
+    if (state.city !== "all" && !cityCounts.has(state.city)) {
+      state.city = "all";
+    }
+
     const allOpt = document.createElement("option");
     allOpt.value = "all";
-    allOpt.textContent = `${pref ? pref.name : ""}のすべて`;
+    allOpt.textContent = `${pref ? pref.name : ""}のすべて (${matched.length}名)`;
     els.citySelect.appendChild(allOpt);
 
     Array.from(cityCounts.entries())
@@ -261,13 +278,13 @@
     return [...list].sort((a, b) => getElectionTierInfo(a).order - getElectionTierInfo(b).order);
   }
 
-  function getFilteredCandidates() {
+  function getCandidatesMatchingFilters(options = {}) {
     const q = state.query.trim().toLowerCase();
     return rawData.candidates.filter((c) => {
       if (state.group === "pref_assembly" && !PREF_ASSEMBLY_CODES.has(c.kubunCode)) return false;
       if (state.group === "muni_assembly" && !MUNI_ASSEMBLY_CODES.has(c.kubunCode)) return false;
-      if (state.pref !== "all" && c.prefCode !== state.pref) return false;
-      if (state.city !== "all") {
+      if (!options.ignorePref && state.pref !== "all" && c.prefCode !== state.pref) return false;
+      if (!options.ignoreCity && state.city !== "all") {
         const label = cleanConstituencyLabel(c.prefCode, c.constituency);
         if (label !== state.city) return false;
       }
@@ -279,6 +296,10 @@
       }
       return true;
     });
+  }
+
+  function getFilteredCandidates() {
+    return getCandidatesMatchingFilters();
   }
 
   function getDaysUntilElection(cand) {
@@ -710,6 +731,8 @@
         state.group = tab.dataset.group;
         state.kubun = "all";
         els.kubunSelect.value = "all";
+        updatePrefSelector();
+        updateCitySelector();
         render();
       });
     });
@@ -732,16 +755,22 @@
         state.group = "all";
         els.filterTabs.forEach((t) => t.classList.toggle("active", t.dataset.group === "all"));
       }
+      updatePrefSelector();
+      updateCitySelector();
       render();
     });
 
     els.dateSelect.addEventListener("change", (e) => {
       state.date = e.target.value;
+      updatePrefSelector();
+      updateCitySelector();
       render();
     });
 
     els.searchInput.addEventListener("input", (e) => {
       state.query = e.target.value;
+      updatePrefSelector();
+      updateCitySelector();
       render();
     });
 
@@ -753,7 +782,7 @@
       state.date = "all";
       state.query = "";
       els.filterTabs.forEach((t) => t.classList.toggle("active", t.dataset.group === "all"));
-      els.prefSelect.value = "all";
+      updatePrefSelector();
       updateCitySelector();
       els.kubunSelect.value = "all";
       els.dateSelect.value = "all";
