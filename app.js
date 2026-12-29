@@ -181,6 +181,28 @@
     });
   }
 
+  const ELECTION_TIER_MAP = {
+    kubun_0: { tier: "tier-pref", label: "都議会", order: 1 },
+    kubun_1: { tier: "tier-pref", label: "県議会", order: 1 },
+    kubun_8: { tier: "tier-pref", label: "道議会", order: 1 },
+    kubun_9: { tier: "tier-pref", label: "府議会", order: 1 },
+    kubun_2: { tier: "tier-city", label: "区議会", order: 2 },
+    kubun_3: { tier: "tier-city", label: "市議会", order: 2 },
+    kubun_4: { tier: "tier-city", label: "町議会", order: 3 },
+    kubun_5: { tier: "tier-city", label: "村議会", order: 3 },
+  };
+
+  function getElectionTierInfo(cand) {
+    if (ELECTION_TIER_MAP[cand.kubunCode]) {
+      return ELECTION_TIER_MAP[cand.kubunCode];
+    }
+    return { tier: "tier-city", label: cand.electionType || cand.kubunName || "議員選", order: 4 };
+  }
+
+  function sortCandidatesByElectionTier(list) {
+    return [...list].sort((a, b) => getElectionTierInfo(a).order - getElectionTierInfo(b).order);
+  }
+
   function getFilteredCandidates() {
     const q = state.query.trim().toLowerCase();
     return rawData.candidates.filter((c) => {
@@ -404,7 +426,7 @@
     els.prefRegionMapGrid.style.gridTemplateColumns = `repeat(${mapCfg.cols || 2}, minmax(0, 1fr))`;
 
     mapCfg.regions.forEach((reg) => {
-      const regList = byRegion.get(reg.id) || [];
+      const regList = sortCandidatesByElectionTier(byRegion.get(reg.id) || []);
       const block = document.createElement("div");
       block.className = `region-block${regList.length > 0 ? " has-cands" : ""}`;
       block.style.gridColumn = reg.col;
@@ -427,10 +449,11 @@
           const areaLabel = cleanConstituencyLabel(prefCode, cand.constituency);
           const daysLeft = getDaysUntilElection(cand);
           const isSoon = daysLeft !== null && daysLeft >= 0 && daysLeft <= 30;
+          const tierInfo = getElectionTierInfo(cand);
 
           const cardBtn = document.createElement("button");
           cardBtn.type = "button";
-          cardBtn.className = `photo-mini-card${isSoon ? " is-soon" : ""}`;
+          cardBtn.className = `photo-mini-card ${tierInfo.tier}${isSoon ? " is-soon" : ""}`;
 
           if (isSoon && cand.toukaihyoDate) {
             const soonEl = document.createElement("div");
@@ -440,9 +463,18 @@
             cardBtn.appendChild(soonEl);
           }
 
+          const headerEl = document.createElement("div");
+          headerEl.className = "photo-mini-header";
+
+          const kubunEl = document.createElement("div");
+          kubunEl.className = "photo-mini-kubun";
+          kubunEl.textContent = tierInfo.label;
+
           const areaEl = document.createElement("div");
           areaEl.className = "photo-mini-area";
           areaEl.textContent = areaLabel;
+
+          headerEl.append(kubunEl, areaEl);
 
           const imgWrap = document.createElement("div");
           imgWrap.className = "photo-mini-img-wrap";
@@ -454,9 +486,21 @@
 
           const nameEl = document.createElement("div");
           nameEl.className = "photo-mini-name";
-          nameEl.textContent = cand.name;
+          const rawName = (cand.name || "").trim();
+          const nameParts = rawName.split(/[\s　]+/).filter(Boolean);
+          if (rawName.length >= 8 && nameParts.length >= 2) {
+            const lastEl = document.createElement("span");
+            lastEl.textContent = nameParts[0];
+            const firstEl = document.createElement("span");
+            firstEl.textContent = nameParts.slice(1).join(" ");
+            nameEl.append(lastEl, firstEl);
+          } else {
+            const singleEl = document.createElement("span");
+            singleEl.textContent = rawName;
+            nameEl.appendChild(singleEl);
+          }
 
-          cardBtn.append(areaEl, imgWrap, nameEl);
+          cardBtn.append(headerEl, imgWrap, nameEl);
           cardBtn.addEventListener("click", () => {
             state.modalRegionName = `${pref ? pref.name + " " : ""}${reg.name}`;
             state.cameFromRegionList = false;

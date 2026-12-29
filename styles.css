@@ -1095,7 +1095,7 @@ body {
 
 .photo-mini-card {
   background: #ffffff;
-  border: 1.5px solid #e2e8f0;
+  border: 2px solid #cbd5e1;
   border-radius: 8px;
   overflow: hidden;
   padding: 0;
@@ -1108,16 +1108,25 @@ body {
   transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
 }
 
+.photo-mini-card.tier-pref {
+  border-color: #dc2626;
+}
+
+.photo-mini-card.tier-city {
+  border-color: #2563eb;
+}
+
+.photo-mini-card.tier-town {
+  border-color: #16a34a;
+}
+
 .photo-mini-card:hover {
   transform: translateY(-2px);
-  border-color: var(--red);
-  box-shadow: 0 6px 14px rgba(229, 0, 18, 0.15);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.14);
 }
 
 .photo-mini-card.is-soon {
-  border: 2px solid #f97316;
-  background: #fffaf3;
-  box-shadow: 0 4px 10px rgba(249, 115, 22, 0.14);
+  box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
 }
 
 .photo-mini-soon {
@@ -1131,16 +1140,74 @@ body {
   text-overflow: ellipsis;
 }
 
-.photo-mini-area {
-  background: #1e293b;
+.photo-mini-header {
   color: #ffffff;
-  font-size: 10px;
-  font-weight: 700;
   padding: 3px 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  background: #475569;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 1px 4px;
+  min-height: 34px;
 }
+
+.photo-mini-card.tier-pref .photo-mini-header {
+  background: #dc2626;
+}
+
+.photo-mini-card.tier-city .photo-mini-header {
+  background: #1e40af;
+}
+
+.photo-mini-card.tier-town .photo-mini-header {
+  background: #15803d;
+}
+
+.photo-mini-kubun {
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.15;
+  opacity: 0.92;
+  flex-shrink: 0;
+}
+
+.photo-mini-area {
+  font-size: 10px;
+  font-weight: 900;
+  line-height: 1.15;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.tier-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: -10px 0 14px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub);
+}
+
+.tier-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tier-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.tier-dot.tier-pref { background: #dc2626; }
+.tier-dot.tier-city { background: #1e40af; }
+.tier-dot.tier-town { background: #15803d; }
 
 .photo-mini-img-wrap {
   width: 100%;
@@ -1160,8 +1227,20 @@ body {
   font-size: 12px;
   font-weight: 900;
   color: var(--ink);
-  padding: 5px 4px 6px;
-  line-height: 1.2;
+  padding: 4px 4px;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+
+.photo-mini-name span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .region-empty-note {
