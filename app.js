@@ -100,8 +100,6 @@
     searchInput: document.getElementById("searchInput"),
     resetFilterBtn: document.getElementById("resetFilterBtn"),
     japanTileMap: document.getElementById("japanTileMap"),
-    zeroPrefTitle: document.getElementById("zeroPrefTitle"),
-    zeroPrefPills: document.getElementById("zeroPrefPills"),
     listCountBadge: document.getElementById("listCountBadge"),
     candidateGrid: document.getElementById("candidateGrid"),
     emptyState: document.getElementById("emptyState"),
@@ -378,10 +376,8 @@
 
     // 47都道府県タイルマップ
     els.japanTileMap.innerHTML = "";
-    const zeroPrefs = [];
     PREF_LAYOUT.forEach((pref) => {
       const list = byPref.get(pref.code) || [];
-      if (list.length === 0) zeroPrefs.push(pref);
 
       const tile = document.createElement("button");
       tile.type = "button";
@@ -403,22 +399,6 @@
       tile.addEventListener("click", () => openPrefMapModal(pref.code, list));
       els.japanTileMap.appendChild(tile);
     });
-
-    // 0名の都道府県ピル（募集バナー内）
-    els.zeroPrefPills.innerHTML = "";
-    if (zeroPrefs.length === 0) {
-      els.zeroPrefTitle.textContent = "全47都道府県に候補予定者がいます！";
-    } else {
-      els.zeroPrefTitle.textContent = `現在、該当候補予定者が0名の都道府県（${zeroPrefs.length}県）`;
-      zeroPrefs.forEach((pref) => {
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "zero-pill";
-        pill.textContent = pref.short;
-        pill.addEventListener("click", () => openPrefMapModal(pref.code, []));
-        els.zeroPrefPills.appendChild(pill);
-      });
-    }
 
     // 下部一覧
     els.listCountBadge.textContent = `${filtered.length}名`;
