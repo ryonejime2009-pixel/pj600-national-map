@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-28T16:19:41+09:00",
+  "updatedAt": "2026-12-29T09:08:09+09:00",
   "sourceUrl": "https://sanseito.jp/2020/candidate/",
   "targetGoal": 600,
-  "totalCount": 489,
+  "totalCount": 504,
   "kubunOptions": [
     {
       "code": "kubun_0",
@@ -12,22 +12,22 @@
     {
       "code": "kubun_1",
       "label": "県議会議員選挙",
-      "count": 75
+      "count": 78
     },
     {
       "code": "kubun_2",
       "label": "区議会議員選挙",
-      "count": 46
+      "count": 47
     },
     {
       "code": "kubun_3",
       "label": "市議会議員選挙",
-      "count": 333
+      "count": 343
     },
     {
       "code": "kubun_4",
       "label": "町議会議員選挙",
-      "count": 27
+      "count": 28
     },
     {
       "code": "kubun_5",
@@ -4747,8 +4747,8 @@
       "electionType": "県議会議員選挙",
       "name": "木下 まちこ",
       "kana": "きのした まちこ",
-      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/11/木下まちこ.webp",
-      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/11/木下まちこ-150x150.webp",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/木下まちこ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/木下まちこ-150x150.webp",
       "profile": "熊本市出身。5児の母。金融業界で約10年間、営業職・営業管理職を経て、現在は財務コンサルティング会社取締役。これまでの経験を活かし、日本を支えていく子どもたちの未来を守ること、子育て環境の充実、地場中小企業の活性化、熊本の豊かな地下水の保全を目指す。",
       "kokujiDate": "令和9年4月2日",
       "toukaihyoDate": "令和9年4月11日",
@@ -5725,6 +5725,32 @@
       "sns": []
     },
     {
+      "id": "member18217",
+      "prefCode": "n40_fukuoka",
+      "prefNumber": 40,
+      "prefName": "福岡県",
+      "prefShort": "福岡",
+      "blockCode": "b11_kyushu",
+      "blockName": "九州",
+      "kubunCode": "kubun_1",
+      "kubunName": "県議会議員選挙",
+      "dateCode": "date_1807401600",
+      "electionDateHeader": "令和9年4月11日(日)投開票",
+      "constituency": "福岡県（筑紫野市）",
+      "electionType": "県議会議員選挙",
+      "name": "手嶋 康人",
+      "kana": "てしま やすと",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/手嶋康人.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/手嶋康人-150x150.webp",
+      "profile": "筑紫野市の小学校中学校を卒業、大学は福岡大学経済学部卒業。生粋の鉄道ファンで主に全国の鉄道やバス会社の玩具模型やグッズを作る事業をやっています。専門は公共交通を研究し、全国の事例を福岡県の公共交通の充実に活かして、便利で豊かな街造りに貢献したいと思っています。",
+      "kokujiDate": "令和9年4月2日",
+      "toukaihyoDate": "令和9年4月11日",
+      "age": "47歳",
+      "birthplace": "福岡県筑紫野市",
+      "bio": "福岡大学経済学部卒業／株式会社ワンマイル 代表取締役",
+      "sns": []
+    },
+    {
       "id": "member18241",
       "prefCode": "n40_fukuoka",
       "prefNumber": 40,
@@ -5859,6 +5885,32 @@
       "sns": []
     },
     {
+      "id": "member18255",
+      "prefCode": "n14_kanagawa",
+      "prefNumber": 14,
+      "prefName": "神奈川県",
+      "prefShort": "神奈川",
+      "blockCode": "b05_minamikanto",
+      "blockName": "南関東",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1807401600",
+      "electionDateHeader": "令和9年4月11日(日)投開票",
+      "constituency": "神奈川県横浜市青葉区",
+      "electionType": "市議会議員選挙",
+      "name": "伊藤 るい",
+      "kana": "いとう るい",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/伊藤るい.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/伊藤るい-150x150.webp",
+      "profile": "1990年横浜市青葉区生まれ、結婚を機に青葉区へ戻る。夫と娘の3人家族。会社員を経て、現在は個人事業主として活動中。一児の母として子育てと仕事に携わる中で、日本の未来や社会のあり方について考えるようになり、政治を志す。",
+      "kokujiDate": "令和9年4月2日",
+      "toukaihyoDate": "令和9年4月11日",
+      "age": "36歳",
+      "birthplace": "神奈川県横浜市",
+      "bio": "成城大学経済学部経営学科 卒業／自営業",
+      "sns": []
+    },
+    {
       "id": "member18257",
       "prefCode": "n43_kumamoto",
       "prefNumber": 43,
@@ -5967,6 +6019,37 @@
         {
           "type": "hp",
           "url": "https://go2senkyo.com/seijika/185684"
+        }
+      ]
+    },
+    {
+      "id": "member18296",
+      "prefCode": "n23_aichi",
+      "prefNumber": 23,
+      "prefName": "愛知県",
+      "prefShort": "愛知",
+      "blockCode": "b07_tokai",
+      "blockName": "東海",
+      "kubunCode": "kubun_1",
+      "kubunName": "県議会議員選挙",
+      "dateCode": "date_1807401600",
+      "electionDateHeader": "令和9年4月11日(日)投開票",
+      "constituency": "愛知県（豊橋市）",
+      "electionType": "県議会議員選挙",
+      "name": "佐治 てつお",
+      "kana": "さじ てつお",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/佐治てつお.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/佐治てつお-150x150.webp",
+      "profile": "大学を卒業後トピー工業㈱に就職し、配属先が豊橋製造所となる。以来３８年豊橋在住。",
+      "kokujiDate": "令和9年4月2日",
+      "toukaihyoDate": "令和9年4月11日",
+      "age": "61歳",
+      "birthplace": "神奈川県横浜市",
+      "bio": "日本大学生産工学部建築工学科 卒業／自営業",
+      "sns": [
+        {
+          "type": "facebook",
+          "url": "https://www.facebook.com/tetsuo.saji.7"
         }
       ]
     },
@@ -6161,6 +6244,133 @@
           "url": "https://kubonaoko.jp/"
         }
       ]
+    },
+    {
+      "id": "member18424",
+      "prefCode": "n43_kumamoto",
+      "prefNumber": 43,
+      "prefName": "熊本県",
+      "prefShort": "熊本",
+      "blockCode": "b11_kyushu",
+      "blockName": "九州",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1807401600",
+      "electionDateHeader": "令和9年4月11日(日)投開票",
+      "constituency": "熊本県熊本市南区",
+      "electionType": "市議会議員選挙",
+      "name": "さかもと 真琴",
+      "kana": "さかもと まこと",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/さかもと真琴.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/さかもと真琴-150x150.webp",
+      "profile": "熊本市南区在住16年、4児の母。理学療法士として11年間、患者の生活再建を支援。現在は起業コンサルタント、コーチとして女性の自立を支え、家庭の事情に応じた雇用を実践。保護者会や地域活動にも携わり、子どもたちの教育・活動環境の改善に取り組む。",
+      "kokujiDate": "令和9年4月2日",
+      "toukaihyoDate": "令和9年4月11日",
+      "age": "49歳",
+      "birthplace": "熊本県八代市",
+      "bio": "西日本リハビリテーション学院 卒業 ／ 自営業",
+      "sns": [
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/makoto_kumamoto_city?cnvx=dGVucmIxZTltZjN6&utm_source=qr"
+        }
+      ]
+    },
+    {
+      "id": "member18434",
+      "prefCode": "n01_hokkaido",
+      "prefNumber": 1,
+      "prefName": "北海道",
+      "prefShort": "北海道",
+      "blockCode": "b01_hokkaido",
+      "blockName": "北海道",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1807401600",
+      "electionDateHeader": "令和9年4月11日(日)投開票",
+      "constituency": "北海道札幌市南区",
+      "electionType": "市議会議員選挙",
+      "name": "北田 わかこ",
+      "kana": "きただ わかこ",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/北田わかこ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/北田わかこ-150x150.webp",
+      "profile": "高校卒業後、アメリカ・カナダで2年間海外生活を送り、カナダの航空会社に勤務。現役子ども英語講師。2016年、幸せの国デンマークを視察。幸せの国と日本の違いは「政治と教育」にあると確信し、2020年参政党に入党。札幌市から日本の教育を変えていきます！",
+      "kokujiDate": "令和9年4月2日",
+      "toukaihyoDate": "令和9年4月11日",
+      "age": "58歳",
+      "birthplace": "北海道留萌市",
+      "bio": "北海道立留萌高等学校普通科 卒業／子ども英語講師",
+      "sns": [
+        {
+          "type": "hp",
+          "url": "https://qr.paps.jp/bap6z"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/kitadawakako_sanseito"
+        }
+      ]
+    },
+    {
+      "id": "member18447",
+      "prefCode": "n11_saitama",
+      "prefNumber": 11,
+      "prefName": "埼玉県",
+      "prefShort": "埼玉",
+      "blockCode": "b03_kitakanto",
+      "blockName": "北関東",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1807401600",
+      "electionDateHeader": "令和9年4月11日(日)投開票",
+      "constituency": "埼玉県さいたま市見沼区",
+      "electionType": "市議会議員選挙",
+      "name": "古城 あやの",
+      "kana": "ふるじょう あやの",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/古城あやの.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/古城あやの-150x150.webp",
+      "profile": "28歳、3歳と1歳の2児の母。",
+      "kokujiDate": "令和9年4月2日",
+      "toukaihyoDate": "令和9年4月11日",
+      "age": "28歳",
+      "birthplace": "千葉県市川市",
+      "bio": "埼玉県立岩槻高等学校 国際文化科 卒業／自営業",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/furujo_ayano"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/furujo_ayano"
+        }
+      ]
+    },
+    {
+      "id": "member18464",
+      "prefCode": "n40_fukuoka",
+      "prefNumber": 40,
+      "prefName": "福岡県",
+      "prefShort": "福岡",
+      "blockCode": "b11_kyushu",
+      "blockName": "九州",
+      "kubunCode": "kubun_1",
+      "kubunName": "県議会議員選挙",
+      "dateCode": "date_1807401600",
+      "electionDateHeader": "令和9年4月11日(日)投開票",
+      "constituency": "福岡県（北九州市門司区）",
+      "electionType": "県議会議員選挙",
+      "name": "岡野 勝守",
+      "kana": "おかの かつもり",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/岡野勝守.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/岡野勝守-150x150.webp",
+      "profile": "昭和57年北九州市門司区生まれ",
+      "kokujiDate": "令和9年4月2日",
+      "toukaihyoDate": "令和9年4月11日",
+      "age": "44歳",
+      "birthplace": "福岡県北九州市",
+      "bio": "鹿児島大学農学部 卒業／会社代表(事業は整骨院 柔道整復師・鍼灸師)",
+      "sns": []
     },
     {
       "id": "member15370",
@@ -8427,7 +8637,24 @@
       "age": "30歳",
       "birthplace": "兵庫県西宮市",
       "bio": "関西福祉科学大学 社会福祉学部卒業／社会福祉協議会",
-      "sns": []
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/yumasanseitou"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/akimotoyuma.sanseitou/"
+        },
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/channel/UC5Yjj4oaXGsO-Xfz-8NMhCQ"
+        },
+        {
+          "type": "hp",
+          "url": "https://akimotoyuma.com/"
+        }
+      ]
     },
     {
       "id": "member16559",
@@ -10903,7 +11130,7 @@
       "sns": [
         {
           "type": "x",
-          "url": "https://x.com/lKQqMCef7TuxKdQ"
+          "url": "https://x.com/TOMOKIKOGURE"
         },
         {
           "type": "facebook",
@@ -12969,7 +13196,20 @@
       "age": "62歳",
       "birthplace": "福岡県福岡市",
       "bio": "九州大学大学院文学部 卒業／ドイツ語教師",
-      "sns": []
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/ayaayachan7?s=11&t=oNkt2q6p1BK6P90qIEDfdA"
+        },
+        {
+          "type": "facebook",
+          "url": "https://www.facebook.com/share/1EGKFoNEdH/?mibextid=wwXIfr"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/ayakoyoshioka?avpt=MWhkMDhqNDBxZ3d4MQ%3D%3D&utm_source=qr"
+        }
+      ]
     },
     {
       "id": "member17192",
@@ -14424,7 +14664,7 @@
       "electionDateHeader": "令和9年4月25日(日)投開票",
       "constituency": "長野県塩尻市",
       "electionType": "市議会議員選挙",
-      "name": "酒井 善明",
+      "name": "酒井 よしあき",
       "kana": "さかい よしあき",
       "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/11/酒井善明.webp",
       "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/11/酒井善明-150x150.webp",
@@ -14442,6 +14682,10 @@
         {
           "type": "facebook",
           "url": "https://www.facebook.com/yoshiaki.sakai.73/?locale=ja_JP"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/yoshiaki_sakai/"
         }
       ]
     },
@@ -14543,8 +14787,8 @@
       "electionType": "市議会議員選挙",
       "name": "小川 たかし",
       "kana": "おがわ たかし",
-      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/11/小川たかし.webp",
-      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/11/小川たかし-150x150.webp",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/小川たかし.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/小川たかし-150x150.webp",
       "profile": "1974年生まれ、浦安市在住。約20年間の会社員生活を経て独立し、内装リフォーム会社を設立。現在11期目。現場と経営で培った調整力と課題解決力を活かし、市民の声と客観的なデータをもとに市政の課題に向き合い、誰もが安心して暮らせる浦安の未来づくりを目指します。",
       "kokujiDate": "令和9年4月18日",
       "toukaihyoDate": "令和9年4月25日",
@@ -16318,6 +16562,37 @@
       ]
     },
     {
+      "id": "member18212",
+      "prefCode": "n14_kanagawa",
+      "prefNumber": 14,
+      "prefName": "神奈川県",
+      "prefShort": "神奈川",
+      "blockCode": "b05_minamikanto",
+      "blockName": "南関東",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "神奈川県横須賀市",
+      "electionType": "市議会議員選挙",
+      "name": "よしだ ゆき",
+      "kana": "よしだ ゆき",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/吉田ゆきよ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/吉田ゆきよ-150x150.webp",
+      "profile": "横須賀市で息子を育てあげたシングルマザー。元JAL客室乗務員。現在は日本語教師。これまで数多くの留学生・技能実習生・EPA看護師研修生を指導。これからの世代に「日本に生れてよかった」と感じ、安心して生活できる日本を残したい。",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "58歳",
+      "birthplace": "神奈川県横須賀市",
+      "bio": "共立女子短期大学文科英語専攻 卒業／日本語教師",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/yukiyo_yoshida?s=11"
+        }
+      ]
+    },
+    {
       "id": "member18218",
       "prefCode": "n35_yamaguchi",
       "prefNumber": 35,
@@ -16426,6 +16701,71 @@
       ]
     },
     {
+      "id": "member18244",
+      "prefCode": "n11_saitama",
+      "prefNumber": 11,
+      "prefName": "埼玉県",
+      "prefShort": "埼玉",
+      "blockCode": "b03_kitakanto",
+      "blockName": "北関東",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "埼玉県羽生市",
+      "electionType": "市議会議員選挙",
+      "name": "たいい ゆきより",
+      "kana": "たいい ゆきより",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/たいいゆきより.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/たいいゆきより-150x150.webp",
+      "profile": "羽生市に20年以上在住。日本大学文理学部哲学科卒業。現在に至るまで営業職一本。",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "33歳",
+      "birthplace": "埼玉県羽生市",
+      "bio": "日本大学文理学部 卒業／自営業",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/taii_hanyu?s=11"
+        },
+        {
+          "type": "facebook",
+          "url": "https://www.facebook.com/share/1FtKKehozr/?mibextid=wwXIfr"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/taii_sanseito_hanyu?lqvp=MXc4a2VobGxjY2Q2&utm_source=qr"
+        }
+      ]
+    },
+    {
+      "id": "member18247",
+      "prefCode": "n37_kagawa",
+      "prefNumber": 37,
+      "prefName": "香川県",
+      "prefShort": "香川",
+      "blockCode": "b10_shikoku",
+      "blockName": "四国",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "香川県高松市",
+      "electionType": "市議会議員選挙",
+      "name": "佐々木 まどか",
+      "kana": "佐々木 まどか",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/佐々木まどか.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/佐々木まどか-150x150.webp",
+      "profile": "１９６９年生まれ。香川県高松市在住。NPO法人でタッチケアを学んだのち、医療事務として受付やレセプト作成に従事し、インフラのオペレーターを経て現在に至る。趣味は四国の名所巡り、野菜作り。",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "57歳",
+      "birthplace": "香川県高松市",
+      "bio": "高松中央高等学校 卒業／派遣社員",
+      "sns": []
+    },
+    {
       "id": "member18251",
       "prefCode": "n26_kyoto",
       "prefNumber": 26,
@@ -16461,6 +16801,37 @@
         {
           "type": "youtube",
           "url": "https://www.youtube.com/@Tomoaki-t8z"
+        }
+      ]
+    },
+    {
+      "id": "member18254",
+      "prefCode": "n13_tokyo",
+      "prefNumber": 13,
+      "prefName": "東京都",
+      "prefShort": "東京",
+      "blockCode": "b04_tokyoto",
+      "blockName": "東京",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "東京都清瀬市",
+      "electionType": "市議会議員選挙",
+      "name": "畠山 ゆうき",
+      "kana": "はたけやま ゆうき",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/畠山ゆうき.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/畠山ゆうき-150x150.webp",
+      "profile": "もっと高度な社会福祉を学びたいという熱い想いから一家で北海道から清瀬市へ移住。医療・福祉の実践現場で様々な課題を抱え希望を見出せずにいる人々と少子高齢化で衰退する地域を見て、心身の健康と豊かな社会生活を取り戻すことはできないかと奮い立ち、勇気をもって変革へ臨む",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "50歳",
+      "birthplace": "北海道帯広市",
+      "bio": "武蔵野大学大学院 人間社会研究科実践福祉学専攻 修了／福祉会社統括本部長、ラジオパーソナリティ、社会福祉士、精神保健福祉士、介護福祉士",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/hatakeyama_sans"
         }
       ]
     },
@@ -16580,6 +16951,37 @@
       "birthplace": "三重県鈴鹿市",
       "bio": "三重県立石薬師高等学校 卒業／キャンプ場 パート",
       "sns": []
+    },
+    {
+      "id": "member18294",
+      "prefCode": "n13_tokyo",
+      "prefNumber": 13,
+      "prefName": "東京都",
+      "prefShort": "東京",
+      "blockCode": "b04_tokyoto",
+      "blockName": "東京",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "東京都狛江市",
+      "electionType": "市議会議員選挙",
+      "name": "樋口 たつや",
+      "kana": "ひぐち たつや",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/樋口たつや.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/樋口たつや-150x150.webp",
+      "profile": "1984年生まれ。幼少期から約18年間を狛江で過ごす。大学卒業後、トヨタ自動車に16年間勤務。海外生活を経て17年ぶりに狛江へ。現在は高校野球の指導など教育活動に携わり、自ら考え学ぶ力を育む教育の実現を目指す。",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "42歳",
+      "birthplace": "石川県金沢市",
+      "bio": "慶應義塾大学大学院 理工学研究科 卒業／個人事業",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/higutatsu1984"
+        }
+      ]
     },
     {
       "id": "member18297",
@@ -16846,6 +17248,10 @@
           "url": "https://www.facebook.com/share/1ALRX3a6Rz/"
         },
         {
+          "type": "instagram",
+          "url": "https://www.instagram.com/aono_yasuko/"
+        },
+        {
           "type": "hp",
           "url": "https://aonoyasuko.hp.peraichi.com/"
         }
@@ -16981,14 +17387,105 @@
           "url": "https://x.com/kohashi_chihime?s=11"
         },
         {
-          "type": "x",
-          "url": "https://x.com/kohashi_chihime?s=11"
+          "type": "facebook",
+          "url": "https://www.facebook.com/share/1GAyh8tBBL/?mibextid=wwXIfr"
         },
         {
           "type": "instagram",
           "url": "https://www.instagram.com/kohashi_chihime?jplx=a21zYWRkcXZvcXNk&utm_source=qr"
         }
       ]
+    },
+    {
+      "id": "member18427",
+      "prefCode": "n20_nagano",
+      "prefNumber": 20,
+      "prefName": "長野県",
+      "prefShort": "長野",
+      "blockCode": "b06_hokushinetsu",
+      "blockName": "北陸信越",
+      "kubunCode": "kubun_4",
+      "kubunName": "町議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "長野県小布施町",
+      "electionType": "町議会議員選挙",
+      "name": "かくだ 圭",
+      "kana": "かくだ けい",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/かくだ圭.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/かくだ圭-150x150.webp",
+      "profile": "福井県出身、小布施町在住。妻と5歳の娘、3歳の息子と暮らす38歳。参政党入党3年目。昨年、約13年務めた高速道路の会社を辞し、仲間と農業法人を立ち上げました。土と向き合う日々の中で、日本の将来への危機感を胸に、子どもたちに誇れる小布施を残すため挑戦します。",
+      "kokujiDate": "令和9年4月20日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "38歳",
+      "birthplace": "福井県大野市",
+      "bio": "信州大学大学院工学系研究科情報工学専攻 卒業／農業法人取締役",
+      "sns": []
+    },
+    {
+      "id": "member18441",
+      "prefCode": "n05_akita",
+      "prefNumber": 5,
+      "prefName": "秋田県",
+      "prefShort": "秋田",
+      "blockCode": "b02_tohoku",
+      "blockName": "東北",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "秋田県秋田市",
+      "electionType": "市議会議員選挙",
+      "name": "最上 ひでつぐ",
+      "kana": "もがみ ひでつぐ",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/最上ひでつぐ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/最上ひでつぐ-150x150.webp",
+      "profile": "元秋田県議会議員/会社役員/秋田中央高校卒業/東北学院大学卒業/元明治大学秋田県父母会理事/秋田中央校教育振興会理事/元将軍野中学校PTA会会長/他",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "60歳",
+      "birthplace": "岩手県釜石市",
+      "bio": "東北学院大学 卒業／会社役員",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/hidetsgumogami"
+        },
+        {
+          "type": "x",
+          "url": "https://x.com/hidetsgumogami"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/mogami.hidetsugu/"
+        }
+      ]
+    },
+    {
+      "id": "member18453",
+      "prefCode": "n13_tokyo",
+      "prefNumber": 13,
+      "prefName": "東京都",
+      "prefShort": "東京",
+      "blockCode": "b04_tokyoto",
+      "blockName": "東京",
+      "kubunCode": "kubun_2",
+      "kubunName": "区議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "東京都墨田区",
+      "electionType": "区議会議員選挙",
+      "name": "斉藤 さくら",
+      "kana": "さいとう さくら",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/斉藤さくら.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/斉藤さくら-150x150.webp",
+      "profile": "2002年生まれ、24歳。",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "24歳",
+      "birthplace": "東京都世田谷区",
+      "bio": "法政大学法学部法律学科 卒業／鉄道会社勤務（駅係員・アルバイト）",
+      "sns": []
     },
     {
       "id": "member18098",
