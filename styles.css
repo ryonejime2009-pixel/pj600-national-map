@@ -365,12 +365,12 @@ body {
 
 .legend-box.active {
   background: #fff;
-  border: 2px solid var(--red);
+  border: 1px solid var(--red);
 }
 
 .legend-box.empty {
   background: #fff;
-  border: 1.5px solid #fca5a5;
+  border: 1px solid #fca5a5;
 }
 
 /* Japan Tile Map Grid (15 columns) */
@@ -385,7 +385,7 @@ body {
 
 .pref-tile {
   background: #fff;
-  border: 1.5px solid #fca5a5;
+  border: 1px solid #fca5a5;
   border-radius: 7px;
   padding: 4px 2px;
   display: flex;
@@ -401,7 +401,7 @@ body {
 
 .pref-tile.has-candidates {
   background: #fff;
-  border: 2px solid var(--red);
+  border: 1px solid var(--red);
 }
 
 .pref-tile.is-okinawa {
