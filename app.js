@@ -232,6 +232,12 @@
     name.textContent = cand.name;
 
     info.append(badges, area, name);
+    if (cand.toukaihyoDate) {
+      const dateEl = document.createElement("div");
+      dateEl.className = "cand-card-date";
+      dateEl.textContent = `投開票: ${cand.toukaihyoDate}`;
+      info.appendChild(dateEl);
+    }
     btn.append(img, info);
     btn.addEventListener("click", onClick);
     return btn;
