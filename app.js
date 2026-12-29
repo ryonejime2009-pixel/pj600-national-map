@@ -196,10 +196,38 @@
     });
   }
 
+  function getDaysUntilElection(cand) {
+    const m = /^date_(\d+)$/.exec(cand.dateCode || "");
+    let targetUtcMs = null;
+    if (m) {
+      targetUtcMs = Number(m[1]) * 1000;
+    } else if (cand.toukaihyoDate) {
+      const jm = /令和(\d+)年(\d+)月(\d+)日/.exec(cand.toukaihyoDate);
+      if (jm) {
+        targetUtcMs = Date.UTC(2018 + Number(jm[1]), Number(jm[2]) - 1, Number(jm[3]));
+      }
+    }
+    if (targetUtcMs === null) return null;
+    const now = new Date();
+    const todayUtcMs = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    return Math.round((targetUtcMs - todayUtcMs) / 86400000);
+  }
+
   function createCandidateCard(cand, onClick) {
+    const daysLeft = getDaysUntilElection(cand);
+    const isSoon = daysLeft !== null && daysLeft >= 0 && daysLeft <= 30;
+
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "cand-card";
+    btn.className = `cand-card${isSoon ? " is-soon" : ""}`;
+
+    if (isSoon && cand.toukaihyoDate) {
+      const soonTag = document.createElement("span");
+      soonTag.className = "cand-card-soon-tag";
+      const dayLabel = daysLeft === 0 ? "本日投票" : `あと${daysLeft}日`;
+      soonTag.textContent = `投開票: ${cand.toukaihyoDate}（${dayLabel}）`;
+      btn.appendChild(soonTag);
+    }
 
     const img = document.createElement("img");
     img.className = "cand-card-photo";
@@ -397,9 +425,20 @@
         wrap.className = "photo-cards-wrap";
         regList.forEach((cand, idx) => {
           const areaLabel = cleanConstituencyLabel(prefCode, cand.constituency);
+          const daysLeft = getDaysUntilElection(cand);
+          const isSoon = daysLeft !== null && daysLeft >= 0 && daysLeft <= 30;
+
           const cardBtn = document.createElement("button");
           cardBtn.type = "button";
-          cardBtn.className = "photo-mini-card";
+          cardBtn.className = `photo-mini-card${isSoon ? " is-soon" : ""}`;
+
+          if (isSoon && cand.toukaihyoDate) {
+            const soonEl = document.createElement("div");
+            soonEl.className = "photo-mini-soon";
+            const dayLabel = daysLeft === 0 ? "本日" : `あと${daysLeft}日`;
+            soonEl.textContent = `${cand.toukaihyoDate.replace(/^令和\d+年/, "")}（${dayLabel}）`;
+            cardBtn.appendChild(soonEl);
+          }
 
           const areaEl = document.createElement("div");
           areaEl.className = "photo-mini-area";
