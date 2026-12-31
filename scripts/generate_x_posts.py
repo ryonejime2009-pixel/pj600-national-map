@@ -36,18 +36,24 @@ def build_x_post(cand: dict, total_count: int) -> str:
     area = cand.get("constituency", "")
     etype = cand.get("electionType") or cand.get("kubunName") or ""
     name = cand.get("name", "")
+    profile = re.sub(r"\s+", " ", cand.get("profile", "")).strip()
     bio = re.sub(r"\s+", " ", cand.get("bio", "")).strip()
     date_str = cand.get("toukaihyoDate", "")
     handle = extract_x_handle(cand.get("sns", []))
 
     lines = [
-        f"【公認候補予定者 紹介】",
+        "新たに立候補して下さいました！",
+        "",
         f"{area}（{etype}）",
-        f"▶ {name} さん" + (f"（{handle}）" if handle else ""),
+        f"{name} さん" + (f"（{handle}）" if handle else ""),
     ]
-    if bio:
-        short_bio = bio if len(bio) <= 40 else bio[:39] + "…"
-        lines.append(f"経歴：{short_bio}")
+
+    intro = profile or bio
+    if intro:
+        short_intro = intro if len(intro) <= 65 else intro[:64] + "…"
+        lines.append("")
+        lines.append(short_intro)
+
     if date_str:
         lines.append(f"投開票：{date_str}")
 
@@ -58,6 +64,7 @@ def build_x_post(cand: dict, total_count: int) -> str:
     if city_tag:
         tags.append(f"#{city_tag}")
 
+    lines.append("")
     lines.append(f"全国マップ（現在{total_count}名）👇")
     lines.append(SITE_URL)
     lines.append(" ".join(tags))
