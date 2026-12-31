@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-30T10:46:39+09:00",
+  "updatedAt": "2026-12-31T10:19:58+09:00",
   "sourceUrl": "https://sanseito.jp/2020/candidate/",
   "targetGoal": 600,
-  "totalCount": 512,
+  "totalCount": 513,
   "kubunOptions": [
     {
       "code": "kubun_0",
@@ -22,7 +22,7 @@
     {
       "code": "kubun_3",
       "label": "市議会議員選挙",
-      "count": 348
+      "count": 349
     },
     {
       "code": "kubun_4",
@@ -367,12 +367,24 @@
       "bio": "名城大学法学部 卒業／専務専務取締役",
       "sns": [
         {
+          "type": "x",
+          "url": "https://x.com/manabu_sanseito"
+        },
+        {
           "type": "facebook",
           "url": "https://www.facebook.com/share/1GsRzvXHmn/?mibextid=wwXIfr"
         },
         {
           "type": "instagram",
           "url": "https://www.instagram.com/sanseito.hoshino?stkn=bXk2ODFpMndtZndx"
+        },
+        {
+          "type": "youtube",
+          "url": "https://www.youtube.com/@%E6%98%9F%E9%87%8E%E5%AD%A6%E5%8F%82%E6%94%BF%E5%85%9A"
+        },
+        {
+          "type": "hp",
+          "url": "https://go2senkyo.com/seijika/200304"
         }
       ]
     },
@@ -447,6 +459,10 @@
         {
           "type": "youtube",
           "url": "https://youtube.com/channel/UCyhGa5gNNKkmsvHK_b77yvQ?si=pf_TxXh0yf4Sff11"
+        },
+        {
+          "type": "hp",
+          "url": "https://www.sanseito-shizuoka.jp/member/umehara-hiroyoshi"
         },
         {
           "type": "hp",
@@ -1440,7 +1456,7 @@
       "electionDateHeader": "令和9年4月11日(日)投開票",
       "constituency": "福岡県福岡市西区",
       "electionType": "市議会議員選挙",
-      "name": "よしだ のりこ",
+      "name": "吉田 のりこ",
       "kana": "よしだ のりこ",
       "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/07/よしだのりこ.webp",
       "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/07/よしだのりこ-150x150.webp",
@@ -5794,7 +5810,7 @@
       "kana": "ふじい えいじ",
       "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/ふじいえいじ.webp",
       "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/ふじいえいじ-150x150.webp",
-      "profile": "1961年岐阜県白川町生まれ。２歳ごろから鈴鹿市在住。三重大学卒業後、37年間三重県職員として農林行政に携わる。2023年、無所属で鈴鹿市議会議員に初当選。議員活動を通じ、真に国民の側に立つ政治の必要性を実感。子ども達に素晴らしい日本を残したいと思っています。",
+      "profile": "1961年生まれ。生後11か月から鈴鹿市在住。市内の小中高を卒業し、三重大学卒業後、37年間三重県職員として農林行政に携わる。2023年、無所属で鈴鹿市議会議員に初当選。議員活動を通じ、真に国民の側に立つ政治の必要性を実感。子供達に素晴らしい日本を残します。",
       "kokujiDate": "令和9年4月2日",
       "toukaihyoDate": "令和9年4月11日",
       "age": "65歳",
@@ -5882,7 +5898,20 @@
       "age": "52歳",
       "birthplace": "京都府京都市",
       "bio": "大阪工業大学工学部 卒業／会社員",
-      "sns": []
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/255nakamura"
+        },
+        {
+          "type": "facebook",
+          "url": "https://www.facebook.com/profile.php?id=100002660001963"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/nakamura28/"
+        }
+      ]
     },
     {
       "id": "member18255",
@@ -6370,7 +6399,20 @@
       "age": "59歳",
       "birthplace": "香川県高松市",
       "bio": "私立坂出第一高等学校 卒業 ／代表取締役",
-      "sns": []
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/sanuki_oayasuo"
+        },
+        {
+          "type": "facebook",
+          "url": "https://www.facebook.com/ctoc.oayasuo"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/kagawa.oheyasuo/"
+        }
+      ]
     },
     {
       "id": "member18464",
@@ -6421,7 +6463,7 @@
       "toukaihyoDate": "令和9年4月11日",
       "age": "58歳",
       "birthplace": "東京都葛飾区",
-      "bio": "専修大学大学院 経済学研究科 修了 / 不動産賃貸業",
+      "bio": "専修大学大学院 経済学研究科 修了／個人事業主",
       "sns": []
     },
     {
@@ -7928,7 +7970,7 @@
       "electionDateHeader": "令和9年4月25日(日)投開票",
       "constituency": "神奈川県平塚市",
       "electionType": "市議会議員選挙",
-      "name": "下田 ますこ",
+      "name": "下田 益子",
       "kana": "しもだ ますこ",
       "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/07/下田ますこ-1.webp",
       "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/07/下田ますこ-1-150x150.webp",
@@ -7938,7 +7980,20 @@
       "age": "58歳",
       "birthplace": "神奈川県平塚市",
       "bio": "早稲田大学社会科学部 卒業／行政書士",
-      "sns": []
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/masuko_0610"
+        },
+        {
+          "type": "facebook",
+          "url": "https://www.facebook.com/profile.php?id=61593358877971"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/masuko_0610"
+        }
+      ]
     },
     {
       "id": "member16389",
@@ -16989,6 +17044,45 @@
       "birthplace": "神奈川県茅ヶ崎市",
       "bio": "関東学院女子短期大学幼児教育科 卒業／自営業",
       "sns": []
+    },
+    {
+      "id": "member18279",
+      "prefCode": "n30_wakayama",
+      "prefNumber": 30,
+      "prefName": "和歌山県",
+      "prefShort": "和歌山",
+      "blockCode": "b08_kinki",
+      "blockName": "近畿",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "和歌山県橋本市",
+      "electionType": "市議会議員選挙",
+      "name": "岡本 きよし",
+      "kana": "おかもと きよし",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/岡本きよし.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/岡本きよし-150x150.webp",
+      "profile": "１９７７年生４８歳。大阪府吹田市生まれ。和歌山県橋本市在住。",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "49歳",
+      "birthplace": "大阪府吹田市",
+      "bio": "防衛大学校人文学部 卒業／橋本市議会議員",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/okakiyo13"
+        },
+        {
+          "type": "facebook",
+          "url": "https://www.facebook.com/kiyoshi.okamoto.104/"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/kiyoshi_okamoto.hashimotocity/"
+        }
+      ]
     },
     {
       "id": "member18286",
