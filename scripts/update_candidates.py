@@ -371,6 +371,21 @@ def main() -> None:
     }
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    # 既存の候補者データ（updatedAt以外）と比較し、変化がなければ上書きしない
+    if JSON_OUT.exists():
+        try:
+            existing = json.loads(JSON_OUT.read_text(encoding="utf-8"))
+            if (
+                existing.get("candidates") == payload["candidates"]
+                and existing.get("kubunOptions") == payload["kubunOptions"]
+                and existing.get("totalCount") == payload["totalCount"]
+            ):
+                print(f"No changes in candidate data ({len(parser.candidates)} candidates). Skipping file update.")
+                return
+        except Exception:
+            pass
+
     JSON_OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     JS_OUT.write_text(
         "window.CANDIDATES_DATA = " + json.dumps(payload, ensure_ascii=False) + ";\n",
