@@ -71,6 +71,34 @@ def build_x_post(cand: dict, total_count: int) -> str:
     return "\n".join(lines)
 
 
+def build_x_summary_post(added: list[dict], total_count: int) -> str:
+    """新規追加された候補者（1名または複数名）を1投稿にまとめて出力する"""
+    if len(added) == 1:
+        return build_x_post(added[0], total_count)
+
+    lines = ["新たに立候補して下さいました！", ""]
+    prefs: list[str] = []
+    for c in added:
+        pref = c.get("prefName", "")
+        if pref and pref not in prefs:
+            prefs.append(pref)
+        area = c.get("constituency", "")
+        etype = (c.get("electionType") or c.get("kubunName") or "").replace("議員選挙", "選")
+        name = c.get("name", "")
+        handle = extract_x_handle(c.get("sns", []))
+        line = f"▶ {area}（{etype}）{name} さん"
+        if handle:
+            line += f" {handle}"
+        lines.append(line)
+
+    tags = ["#参政党", "#PJ600"] + [f"#{p}" for p in prefs[:4]]
+    lines.append("")
+    lines.append(f"全国マップ（現在{total_count}名）👇")
+    lines.append(SITE_URL)
+    lines.append(" ".join(tags))
+    return "\n".join(lines)
+
+
 def main() -> None:
     curr = json.loads(CURR_JSON.read_text(encoding="utf-8"))
     try:
@@ -91,11 +119,8 @@ def main() -> None:
         print("前回コミットから新規追加された候補予定者はありません。")
         return
 
-    print(f"=== 新規追加 {len(added)}名 のX紹介文 ===\n")
-    for idx, c in enumerate(added, 1):
-        print(f"--- [{idx}] {c['name']} ({c['constituency']}) ---")
-        print(build_x_post(c, total_count))
-        print()
+    print(f"=== 新規追加 {len(added)}名 まとめX紹介文 ===\n")
+    print(build_x_summary_post(added, total_count))
 
 
 if __name__ == "__main__":
