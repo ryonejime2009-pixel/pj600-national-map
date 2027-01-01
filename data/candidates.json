@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-01T10:48:39+09:00",
+  "updatedAt": "2027-01-02T08:05:46+09:00",
   "sourceUrl": "https://sanseito.jp/2020/candidate/",
   "targetGoal": 600,
-  "totalCount": 513,
+  "totalCount": 518,
   "kubunOptions": [
     {
       "code": "kubun_0",
@@ -22,12 +22,12 @@
     {
       "code": "kubun_3",
       "label": "市議会議員選挙",
-      "count": 349
+      "count": 353
     },
     {
       "code": "kubun_4",
       "label": "町議会議員選挙",
-      "count": 30
+      "count": 31
     },
     {
       "code": "kubun_5",
@@ -2020,7 +2020,7 @@
       "profile": "1990年生まれ36歳。愛知県名古屋市名東区在住。",
       "kokujiDate": "令和9年4月2日",
       "toukaihyoDate": "令和9年4月11日",
-      "age": "36歳",
+      "age": "37歳",
       "birthplace": "愛知県豊明市",
       "bio": "名古屋市立大学経済学部 卒業／会社員",
       "sns": [
@@ -3129,7 +3129,7 @@
       "profile": "1991年生まれ。東邦大学薬学部を卒業。",
       "kokujiDate": "令和9年4月2日",
       "toukaihyoDate": "令和9年4月11日",
-      "age": "35歳",
+      "age": "36歳",
       "birthplace": "千葉県松戸市",
       "bio": "東邦大学薬学部 卒業／薬剤師",
       "sns": [
@@ -5443,6 +5443,41 @@
         {
           "type": "instagram",
           "url": "https://www.instagram.com/daijiroh_nitta"
+        }
+      ]
+    },
+    {
+      "id": "member18094",
+      "prefCode": "n28_hyogo",
+      "prefNumber": 28,
+      "prefName": "兵庫県",
+      "prefShort": "兵庫",
+      "blockCode": "b08_kinki",
+      "blockName": "近畿",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1807401600",
+      "electionDateHeader": "令和9年4月11日(日)投開票",
+      "constituency": "兵庫県神戸市北区",
+      "electionType": "市議会議員選挙",
+      "name": "西川 たけし",
+      "kana": "にしかわ たけし",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/西川たけし.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/西川たけし-150x150.webp",
+      "profile": "神戸市在住、49歳の理学療法士です。二人の子育てをしながら、地域のリハビリテーション病院・介護老人保健施設で25年間勤務してきました。地域のサッカー少年団でも子どもたちの育成に携わっています。より健康に、自分のやりたいことを続けられる街づくりに取り組みます。",
+      "kokujiDate": "令和9年4月2日",
+      "toukaihyoDate": "令和9年4月11日",
+      "age": "49歳",
+      "birthplace": "兵庫県尼崎市",
+      "bio": "行岡リハビリテーション専門学校 卒業／無職",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/hyogo2kita"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/takeshi.nishikawa.2026/"
         }
       ]
     },
@@ -10485,7 +10520,7 @@
       "kana": "あきやま よしはる",
       "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/09/秋山よしはる-1.webp",
       "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/09/秋山よしはる-1-150x150.webp",
-      "profile": "1977年生まれ、栃木県出身、妻と4人の子どもの6人家族。2022年参議院選挙に長野選挙区の公認候補として出馬、2023年の統一地方選挙にて市議に初当選。整骨院を経営。柔道参段位。現在の役職として、県連選対部長とプロジェクト600長野県リーダーを務める。",
+      "profile": "1977年栃木県河内郡生まれ、妻と4人の子どもの6人家族。2011年に整骨院を開院。長年、地域の人の健康を支える仕事に携わってきました。2023年に岡谷市議会議員に初当選。「子どもや孫たちに、いい日本を残したい、つなぎたい」との想いで活動を続けていきます。",
       "kokujiDate": "令和9年4月18日",
       "toukaihyoDate": "令和9年4月25日",
       "age": "49歳",
@@ -10497,12 +10532,8 @@
           "url": "https://x.com/gfih2yamls7tbbf?s=11&t=ynbJ6nva14ZkEZ6gJwNrvQ"
         },
         {
-          "type": "facebook",
-          "url": "https://www.facebook.com/share/19nmzHqp1E/?mibextid=wwXIfr"
-        },
-        {
           "type": "instagram",
-          "url": "https://www.instagram.com/akiyamayoshiharu?stkn=MWl4aDd3MWc4Nm9kcw%3D%3D&utm_source=qr"
+          "url": "https://www.instagram.com/akiyamayoshiharu?"
         }
       ]
     },
@@ -16770,7 +16801,7 @@
       "profile": "横須賀市で息子を育てあげたシングルマザー。元JAL客室乗務員。現在は日本語教師。これまで数多くの留学生・技能実習生・EPA看護師研修生を指導。これからの世代に「日本に生れてよかった」と感じ、安心して生活できる日本を残したい。",
       "kokujiDate": "令和9年4月18日",
       "toukaihyoDate": "令和9年4月25日",
-      "age": "58歳",
+      "age": "59歳",
       "birthplace": "神奈川県横須賀市",
       "bio": "共立女子短期大学文科英語専攻 卒業／日本語教師",
       "sns": [
@@ -17487,6 +17518,41 @@
       "sns": []
     },
     {
+      "id": "member18360",
+      "prefCode": "n37_kagawa",
+      "prefNumber": 37,
+      "prefName": "香川県",
+      "prefShort": "香川",
+      "blockCode": "b10_shikoku",
+      "blockName": "四国",
+      "kubunCode": "kubun_4",
+      "kubunName": "町議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "香川県三木町",
+      "electionType": "町議会議員選挙",
+      "name": "岸上 ともみ",
+      "kana": "きしがみ ともみ",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2027/01/岸上ともみ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2027/01/岸上ともみ-150x150.webp",
+      "profile": "1991年3月高松市生まれ。大学卒業後、会社員を経て2020年に看護師資格を取得。病院やクリニックを経験し、2023年から三木町で病棟看護師として勤務。 現場で培った責任感と、一人ひとりの声に耳を傾ける姿勢を大切に、安心して住み続けられる町づくりをめざします。",
+      "kokujiDate": "令和9年4月20日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "35歳",
+      "birthplace": "香川県高松市",
+      "bio": "下関市立大学経済学 卒業／看護師",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/sanseikishigami"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/sanseito_t.kishigami?knvt=MXMybzVhMmZ1djN3ZA=="
+        }
+      ]
+    },
+    {
       "id": "member18372",
       "prefCode": "n10_gunma",
       "prefNumber": 10,
@@ -17534,6 +17600,76 @@
         {
           "type": "hp",
           "url": "https://go2senkyo.com/seijika/184671"
+        }
+      ]
+    },
+    {
+      "id": "member18373",
+      "prefCode": "n27_osaka",
+      "prefNumber": 27,
+      "prefName": "大阪府",
+      "prefShort": "大阪",
+      "blockCode": "b08_kinki",
+      "blockName": "近畿",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "大阪府八尾市",
+      "electionType": "市議会議員選挙",
+      "name": "米井 みゆき",
+      "kana": "よねい みゆき",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2027/01/米井みゆき.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2027/01/米井みゆき-150x150.webp",
+      "profile": "政治に無関心だった反省から参政党の政治塾３期で学ぶ。子育て世代が未来に不安を感じ活動している姿に刺激を受け大好きな八尾の未来のために行動します。キャリアコンサルタントとして大切にしてきた「誰もが自分らしく働きいきいきと生きる」ことを市政で追求したい。",
+      "kokujiDate": "令和-16年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "57歳",
+      "birthplace": "大阪府八尾市",
+      "bio": "追手門学院大学文学部 卒業／無職",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/sansei_my?s=11&t=lL2dKUZZY67WNjs8mOr_Kw"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/miyuki_sansei_oui?jplx=MWUwd3BpOTZka2JyNA=="
+        }
+      ]
+    },
+    {
+      "id": "member18374",
+      "prefCode": "n26_kyoto",
+      "prefNumber": 26,
+      "prefName": "京都府",
+      "prefShort": "京都",
+      "blockCode": "b08_kinki",
+      "blockName": "近畿",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "京都府福知山市",
+      "electionType": "市議会議員選挙",
+      "name": "あんだち ひとみ",
+      "kana": "あんだち ひとみ",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2027/01/あんだちひとみ.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2027/01/あんだちひとみ-150x150.webp",
+      "profile": "2008年福知山市へ移住。２児＋１匹を育てるお母さんです。育児を通して子どもたちから教わった経験を活かし、2021年に独学で保育士資格試験へ挑戦し、合格。新たな課題は福知山の子どもたちの未来のために私に出来ること。食と健康・教育・福祉に全力で、挑戦します！",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "44歳",
+      "birthplace": "兵庫県神戸市",
+      "bio": "大阪芸術大学 舞台芸術学科 舞台音響効果コース 卒業／主婦",
+      "sns": [
+        {
+          "type": "x",
+          "url": "https://x.com/4vjsqx"
+        },
+        {
+          "type": "instagram",
+          "url": "https://www.instagram.com/andachi_hitomi0325?gwpx=bGtpbHk3c2YxZGRm"
         }
       ]
     },
@@ -17839,6 +17975,32 @@
       "age": "24歳",
       "birthplace": "東京都世田谷区",
       "bio": "法政大学法学部法律学科 卒業／鉄道会社勤務（駅係員・アルバイト）",
+      "sns": []
+    },
+    {
+      "id": "member18482",
+      "prefCode": "n42_nagasaki",
+      "prefNumber": 42,
+      "prefName": "長崎県",
+      "prefShort": "長崎",
+      "blockCode": "b11_kyushu",
+      "blockName": "九州",
+      "kubunCode": "kubun_3",
+      "kubunName": "市議会議員選挙",
+      "dateCode": "date_1808611200",
+      "electionDateHeader": "令和9年4月25日(日)投開票",
+      "constituency": "長崎県大村市",
+      "electionType": "市議会議員選挙",
+      "name": "中山 ゆうき",
+      "kana": "なかやま ゆうき",
+      "photoUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/中山ゆうき.webp",
+      "photoThumbUrl": "https://sanseito.jp/2020/wp-content/uploads/2026/12/中山ゆうき-150x150.webp",
+      "profile": "子育てをキッカケに、PTA役員や地域、子どもたちへの教育ボランティアを務めています。",
+      "kokujiDate": "令和9年4月18日",
+      "toukaihyoDate": "令和9年4月25日",
+      "age": "48歳",
+      "birthplace": "長崎県諫早市",
+      "bio": "向陽高等学校 国際科 卒業／無職",
       "sns": []
     },
     {
